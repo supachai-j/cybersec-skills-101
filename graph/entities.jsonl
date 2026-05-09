@@ -1,0 +1,15 @@
+{"id": "concept:cybersec-skill-library", "type": "concept", "title": "Cybersecurity Skill Library"}
+{"id": "concept:agentskills-io-standard", "type": "concept", "title": "agentskills.io Open Standard"}
+{"id": "concept:cross-mapping", "type": "concept", "title": "Cross-Framework Mapping"}
+{"id": "framework:mitre-attack", "type": "framework", "title": "MITRE ATT&CK"}
+{"id": "framework:nist-csf-20", "type": "framework", "title": "NIST Cybersecurity Framework 2.0"}
+{"id": "framework:mitre-atlas", "type": "framework", "title": "MITRE ATLAS"}
+{"id": "framework:mitre-d3fend", "type": "framework", "title": "MITRE D3FEND"}
+{"id": "framework:nist-ai-rmf", "type": "framework", "title": "NIST AI Risk Management Framework"}
+{"id": "pattern:skill-anatomy", "type": "pattern", "title": "Skill Anatomy"}
+{"id": "pattern:installing-skills", "type": "pattern", "title": "Installing the Skill Library on an AI Agent"}
+{"id": "pattern:cross-mapping-in-practice", "type": "pattern", "title": "Cross-Mapping in Practice"}
+{"id": "skill:acquire-disk-image", "type": "skill", "title": "Acquiring Disk Image with dd and dcfldd"}
+{"id": "skill:threat-actor-ttps", "type": "skill", "title": "Analyzing Threat Actor TTPs with MITRE ATT&CK"}
+{"id": "skill:ir-playbook", "type": "skill", "title": "Building Incident Response Playbooks"}
+{"id": "skill:cloud-siem", "type": "skill", "title": "Building Cloud SIEM with Microsoft Sentinel"}
