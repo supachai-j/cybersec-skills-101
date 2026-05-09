@@ -114,10 +114,16 @@
   <a class="home-link" href="index.html">← Back to portal</a>
   <h2>Modules</h2>
   <ol>
-    <li><a href="#m1">Welcome &amp; what you'll learn</a></li>
-    <li><a href="#m2">Module 02 title</a></li>
-    <li><a href="#m3">Module 03 title</a></li>
-    <!-- TODO: add 9 more modules to reach 12 total -->
+    <li><a href="#m1">What is the cybersecurity skill library?</a></li>
+    <li><a href="#m2">MITRE ATT&amp;CK</a></li>
+    <li><a href="#m3">NIST CSF 2.0</a></li>
+    <li><a href="#m4">MITRE ATLAS</a></li>
+    <li><a href="#m5">MITRE D3FEND</a></li>
+    <li><a href="#m6">NIST AI RMF</a></li>
+    <li><a href="#m7">Cross-framework mapping in practice</a></li>
+    <li><a href="#m8">Walk through a real skill</a></li>
+    <li><a href="#m9">Build your own security skill</a></li>
+    <li><a href="#m10">Capstone — Ship one skill mapped to all 5 frameworks</a></li>
   </ol>
   <div class="meta">
     Slide deck: <a href="slides/training-en.html">EN</a> · <a href="slides/training-th.html">TH</a><br>
@@ -151,66 +157,729 @@
   </div>
 </header>
 
-<!-- ============= TEMPLATE STARTER MODULES =============
-     Replace these with your actual content. Aim for 12 modules.
-     Each module should:
-       - Cite at least one wiki page (e.g. wiki/concept:foo.md)
-       - Have a 1-sentence summary
-       - Include 1-2 code blocks or examples
-       - End with a Takeaway, Lab, or Note callout
-==================================================== -->
-
 <section id="m1" class="module">
   <div class="num">Module 01</div>
-  <h2>Welcome &amp; what you'll learn</h2>
-  <p class="summary">Short orientation: why this topic matters and what you'll be able to do after.</p>
+  <h2>What is the cybersecurity skill library?</h2>
+  <p class="summary">A 754-skill, 26-domain, 5-framework knowledge base that turns any agentskills.io-compatible AI agent into a senior security analyst.</p>
 
-  <p>Replace this with one or two paragraphs introducing your domain. Reference your wiki at <code>wiki/concept:your-domain.md</code> as the source of truth.</p>
+  <p><strong>Why this module:</strong> Before we tour the five frameworks, you need the lay of the land — what the library is, what makes it different from a tool catalog or a wiki, and why "skills" (not prompts, not tools) are the right unit of expertise for AI agents working on security investigations. By the end of the module you should be able to describe the library in one sentence and explain the AI-knowledge-gap it fills.</p>
+  <p><strong>Prerequisites:</strong> Shell + git fluency; you have used an AI agent (Claude Code / Copilot / Cursor / Gemini CLI) at least once. No deep security background required.</p>
 
-  <h3>What this course covers</h3>
-  <ul>
-    <li>Pillar one — replace with concrete claim</li>
-    <li>Pillar two — replace with concrete claim</li>
-    <li>Pillar three — replace with concrete claim</li>
-  </ul>
+  <h3>Core ideas</h3>
+  <p>The <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills">Anthropic-Cybersecurity-Skills</a> library is the largest open-source cybersecurity skills library for AI agents — 754 production-grade skills spanning 26 security domains, all under Apache-2.0. Every skill is cross-mapped to the five industry frameworks (MITRE ATT&amp;CK, NIST CSF 2.0, MITRE ATLAS, MITRE D3FEND, NIST AI RMF), making it the only open-source skills library with unified cross-framework coverage. The largest domains are Cloud Security (60 skills), Threat Hunting (55), Threat Intelligence (50), Web App Security (42), and Network Security (40); the smallest are Deception Technology (2) and Compliance &amp; Governance (5).</p>
+  <p>Why does this exist? Generic LLMs lack the structured decision-making workflow a senior analyst follows: when to use a technique, prerequisites, step-by-step execution, and verification. The library encodes real practitioner workflows, not generated summaries. Each skill costs only ~30 tokens to scan (frontmatter only) and 500&ndash;2,000 tokens to fully load — progressive disclosure that lets agents search all 754 skills in a single pass without blowing context windows.</p>
+  <p>The skills follow the <a href="https://agentskills.io">agentskills.io</a> open standard: YAML frontmatter for sub-second discovery, structured Markdown for step-by-step execution, and reference files for deep technical context. That standard is why all 754 skills work zero-config across 26+ AI platforms — Claude Code, GitHub Copilot, Cursor, Gemini CLI, Cline, and any MCP-compatible agent. Two commands install everything.</p>
+
+  <pre><code># Recommended: one-shot install via the skills CLI
+npx skills add mukul975/Anthropic-Cybersecurity-Skills
+
+# Fallback: plain git clone
+git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+cd Anthropic-Cybersecurity-Skills</code></pre>
+
+  <p>And here is what one skill's frontmatter looks like — a contract the agent reads in milliseconds before deciding whether to load the body:</p>
+
+  <pre><code>---
+name: acquiring-disk-image-with-dd-and-dcfldd
+description: Create forensically sound bit-for-bit disk images using
+  dd and dcfldd while preserving evidence integrity through hash verification.
+domain: cybersecurity
+subdomain: digital-forensics
+tags:
+  - forensics
+  - disk-imaging
+  - evidence-acquisition
+  - hash-verification
+version: '1.0'
+license: Apache-2.0
+nist_csf:
+  - RS.AN-01
+  - RS.AN-03
+  - DE.AE-02
+  - RS.MA-01
+---</code></pre>
 
   <div class="callout takeaway">
     <h4>Takeaway</h4>
-    <p>End each module with one crisp claim the reader should remember.</p>
+    <p>The library is <strong>754 skills · 26 domains · 5 frameworks</strong>, expressed in the agentskills.io standard so any compatible AI agent can pick it up zero-config. You don't memorise the skills — the agent does. You learn how to read them.</p>
   </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>How many skills, domains, and frameworks does the library cover, and what license is it under?</li>
+    <li>Why is "~30 tokens per skill frontmatter" the load-bearing number that makes whole-library discovery possible?</li>
+    <li>What are the two install paths, and which one does the README recommend?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/concept-cybersec-skill-library.md">concept:cybersec-skill-library</a></li>
+    <li>Wiki: <a href="wiki/concept-agentskills-io-standard.md">concept:agentskills-io-standard</a></li>
+    <li>Wiki: <a href="wiki/pattern-installing-skills.md">pattern:installing-skills</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code></li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills">mukul975/Anthropic-Cybersecurity-Skills</a> · <a href="https://agentskills.io">agentskills.io</a></li>
+  </ul>
 </section>
 
 <section id="m2" class="module">
   <div class="num">Module 02</div>
-  <h2>Module 02 title</h2>
-  <p class="summary">One-sentence summary of this module.</p>
-  <p>Replace with body content. Use <code>code</code> for inline tokens and <code>pre</code> for block snippets.</p>
-  <pre><code>// Example code block
-function example() {
-  return 'Replace with real example.';
-}</code></pre>
-  <div class="callout">
-    <h4>Note</h4>
-    <p>Optional callout — use sparingly to highlight a non-obvious fact.</p>
+  <h2>MITRE ATT&amp;CK</h2>
+  <p class="summary">The "how" of real-world adversary behaviour: 14 tactics, 200+ techniques, and the most-mapped framework in the library.</p>
+
+  <p><strong>Why this module:</strong> ATT&amp;CK is the lingua franca of modern security. Detection engineers, threat hunters, red teams, and IR responders all speak in T-numbers. If you can read an ATT&amp;CK technique ID off a skill's frontmatter and explain what it means, you can collaborate with any security team on the planet. This is the most concrete framework in the course; we'll spend the most time here.</p>
+  <p><strong>Prerequisites:</strong> Module 1; a vague sense that "PowerShell" and "phishing" exist as attack vectors.</p>
+
+  <h3>Core ideas</h3>
+  <p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> is a globally-accessible, curated knowledge base of cyber adversary behaviour. The Enterprise matrix organises adversary <strong>tactics</strong> (the "why") into <strong>techniques</strong> (the "how") and <strong>sub-techniques</strong> (specific implementations). The library uses Enterprise matrix v15 for current mappings; the README cites v18 (14 tactics · 200+ techniques). It is the most-mapped of the five frameworks: 291 unique techniques across 14/14 tactics, with the library's coverage visualised by an ATT&amp;CK Navigator layer file shipped at <code>mappings/attack-navigator-layer.json</code>.</p>
+  <p>The 14 Enterprise tactics, in adversary-lifecycle order, are:</p>
+  <pre><code>TA0043  Reconnaissance         (gather info about a target)
+TA0042  Resource Development   (build/buy infrastructure & tooling)
+TA0001  Initial Access         (get a foothold)
+TA0002  Execution              (run code on a victim system)
+TA0003  Persistence            (survive reboots, credential rotation)
+TA0004  Privilege Escalation   (gain higher privileges)
+TA0005  Defense Evasion        (avoid detection)
+TA0006  Credential Access      (steal accounts, tokens, hashes)
+TA0007  Discovery              (learn the internal environment)
+TA0008  Lateral Movement       (move host-to-host)
+TA0009  Collection             (gather data of interest)
+TA0011  Command and Control    (talk to compromised systems)
+TA0010  Exfiltration           (steal data)
+TA0040  Impact                 (destroy, encrypt, disrupt)</code></pre>
+  <p>Coverage isn't uniform. <strong>Defense Evasion</strong> (48 techniques) and <strong>Persistence</strong> (36) are the deepest-covered tactics in the library; <strong>Impact</strong> (6) is the shallowest. The top-10 most-covered techniques include <code>T1059.001</code> PowerShell (26 skills), <code>T1055</code> Process Injection (17), <code>T1053.005</code> Scheduled Task (16), <code>T1566.001</code> Spearphishing Attachment (15), <code>T1558.003</code> Kerberoasting (14), <code>T1078</code> Valid Accounts (13), <code>T1003.006</code> DCSync (13), and <code>T1071.001</code> Web Protocols (12). When you see those IDs in a skill's frontmatter or body, you now know what they encode.</p>
+  <p>Mapping is bidirectional: each tactic table lists offensive subdomains (penetration-testing, red-teaming) alongside defensive ones (threat-hunting, soc-operations). Red-teaming (24 skills) covers all 14 tactics with High intensity — the most cross-cutting subdomain. <strong>Heads-up for late 2026:</strong> ATT&amp;CK v19 is scheduled for 28 April 2026 and will split Defense Evasion (TA0005) into two new tactics, <em>Stealth</em> and <em>Impair Defenses</em>. The library plans to update mappings in a forthcoming release.</p>
+
+  <pre><code># Library coverage at a glance
+291 unique techniques (149 parent + ~142 sub-techniques)
+14 / 14 Enterprise tactics covered
+Deepest:  Defense Evasion (48), Persistence (36)
+Shallowest: Impact (6)
+Visual:   mappings/attack-navigator-layer.json (ATT&CK Navigator v4.5)</code></pre>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>ATT&amp;CK answers "<strong>what is the adversary doing?</strong>" with 14 tactics and 200+ techniques. The library covers every tactic and 291 techniques. When a skill cites <code>T1078</code>, that's Valid Accounts — credential abuse via legitimate-looking logins. Memorise the 14 tactics; look up the techniques on demand.</p>
   </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>Name the 14 ATT&amp;CK Enterprise tactics in lifecycle order. Which two are deepest-covered in the library?</li>
+    <li>What does <code>T1059.001</code> map to, and how many library skills cover it?</li>
+    <li>What change is coming in ATT&amp;CK v19, and which tactic is being split?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-attack.md">framework:mitre-attack</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mapping-mitre-attack.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code> · <code>raw/2026-05-09-cybersec-mapping-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://attack.mitre.org/">attack.mitre.org</a> · <a href="https://mitre-attack.github.io/attack-navigator/">MITRE ATT&amp;CK Navigator</a></li>
+  </ul>
 </section>
 
 <section id="m3" class="module">
   <div class="num">Module 03</div>
-  <h2>Module 03 title</h2>
-  <p class="summary">One-sentence summary.</p>
-  <p>Module body...</p>
-  <div class="callout lab">
-    <h4>Lab — try it now</h4>
-    <p>End hands-on modules with a "Lab" callout. Tell the reader exactly what to do, with concrete commands.</p>
+  <h2>NIST CSF 2.0</h2>
+  <p class="summary">The 6-function organisational-posture framework that answers "where in our cybersecurity programme does this skill apply?"</p>
+
+  <p><strong>Why this module:</strong> Where ATT&amp;CK is technique-level, CSF is programme-level. Auditors, CISOs, and risk teams speak in CSF. If a skill carries an <code>RS.AN-01</code> tag, somebody in compliance immediately knows it relates to incident analysis during the Respond function. CSF is the most natural compliance-driven discovery axis in the library.</p>
+  <p><strong>Prerequisites:</strong> Module 1; basic security vocabulary (you've heard the words "incident", "asset", "policy").</p>
+
+  <h3>Core ideas</h3>
+  <p><a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> was published in February 2024. It organises cybersecurity activities into <strong>6 core functions</strong> that span the full risk-management lifecycle:</p>
+  <pre><code>GV  Govern    (NEW in 2.0 — strategy, policy, supply chain, oversight)
+ID  Identify  (asset management, risk assessment, supplier risk)
+PR  Protect   (identity, training, data security, platform security)
+DE  Detect    (continuous monitoring, adverse-event analysis)
+RS  Respond   (incident management, analysis, mitigation, communication)
+RC  Recover   (recovery planning, recovery communication)</code></pre>
+  <p>The big change in 2.0 is the <strong>Govern (GV)</strong> function — added to the original five — and an expansion of scope from critical infrastructure to all organisations. The framework breaks down into 22 categories total, and the library's mappings reference 106 subcategories. You'll see those subcategory IDs (like <code>RS.AN-01</code>, <code>DE.CM-01</code>, <code>PR.IR-01</code>) directly in skill frontmatter under the <code>nist_csf:</code> field.</p>
+  <p>Library coverage by function is uneven by design. Approximate skill counts: <strong>Govern</strong> ~54, <strong>Identify</strong> ~115, <strong>Protect</strong> ~160, <strong>Detect</strong> ~102, <strong>Respond</strong> ~111, <strong>Recover</strong> ~29. Protect and Detect are deepest; Recover is the shallowest — which honestly mirrors the real-world security-tooling market. Specific gaps the library team has flagged include <code>GV.OC</code> (Organizational Context, only 5 skills), <code>GV.PO</code> (Policy), <code>PR.AT</code> (Awareness/Training beyond phishing), and <code>RC.RP</code>/<code>RC.CO</code> (recovery and recovery-communication).</p>
+  <p>Each library subdomain maps cleanly to a primary CSF function. Examples: <code>GV.SC</code> (Supply Chain) → devsecops + container-security; <code>PR.AA</code> (Identity, Auth, Access Control) → identity-access-management + zero-trust-architecture (46 skills); <code>DE.CM</code> (Continuous Monitoring) → soc-operations + threat-hunting + network-security (101 skills); <code>RS.AN</code> (Incident Analysis) → digital-forensics + malware-analysis + threat-intelligence (111 skills). 24 subdomains are individually aligned with rationale — for instance, cryptography → Protect (PR), <code>PR.DS</code>, "Data confidentiality and integrity at rest and in transit."</p>
+
+  <pre><code># What CSF mapping looks like in a real skill
+---
+name: acquiring-disk-image-with-dd-and-dcfldd
+domain: cybersecurity
+subdomain: digital-forensics
+nist_csf:
+  - RS.AN-01    # Incident analysis: notifications & investigations
+  - RS.AN-03    # Incident analysis: forensic evidence
+  - DE.AE-02    # Adverse event analysis
+  - RS.MA-01    # Incident management: triage & escalation
+---</code></pre>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>CSF 2.0 is the <strong>6-function lifecycle frame</strong>: Govern → Identify → Protect → Detect → Respond → Recover. <code>nist_csf:</code> in frontmatter tells your auditor exactly which function and subcategory a skill maps to — making cross-walks to compliance evidence almost mechanical.</p>
   </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>What are the 6 CSF 2.0 functions, and which one was added in 2.0?</li>
+    <li>If you see <code>nist_csf: [RS.AN-01]</code> in a skill, what function and intent does that encode?</li>
+    <li>Which CSF function is the shallowest-covered in the library, and what does that tell you about open-source coverage gaps?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-nist-csf-20.md">framework:nist-csf-20</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mapping-nist-csf.md</code> · <code>raw/2026-05-09-cybersec-mapping-nist-csf-alignment.md</code></li>
+    <li>Upstream: <a href="https://www.nist.gov/cyberframework">nist.gov/cyberframework</a></li>
+  </ul>
+</section>
+
+<section id="m4" class="module">
+  <div class="num">Module 04</div>
+  <h2>MITRE ATLAS</h2>
+  <p class="summary">The AI-native counterpart to ATT&amp;CK — adversarial tactics and techniques specific to AI/ML systems, with a fast-moving frontier and a source-coverage caveat.</p>
+
+  <p><strong>Why this module:</strong> Generic ATT&amp;CK doesn't capture prompt injection, model poisoning, or RAG abuse. ATLAS does. As AI agents become a bigger surface area, defenders need a vocabulary for AI-specific adversary behaviour — and the library is starting to encode it. This is also the first framework in the course where we have to be honest: our source coverage is thin.</p>
+  <p><strong>Prerequisites:</strong> Module 2 (ATT&amp;CK structure); a working mental model of "an LLM is an API behind a system prompt".</p>
+
+  <h3>Core ideas</h3>
+  <p><a href="https://atlas.mitre.org/">MITRE ATLAS</a> is a curated knowledge base of adversarial tactics, techniques, and case studies specific to AI and ML systems. Where ATT&amp;CK uses <code>T1xxx</code> identifiers, ATLAS uses <code>AML.T0xxx</code>. The library tags AI-relevant skills with an <code>atlas_techniques:</code> frontmatter list of those IDs, flagging skills that detect or defend against threats to ML pipelines, model weights, inference APIs, and autonomous agentic workflows.</p>
+  <p>Per our raw sources, MITRE ATLAS v5.4 covers <strong>16 tactics and 84 techniques</strong> specific to AI/ML adversarial threats. Late-2025 additions extended coverage into agentic-AI attack vectors: AI agent context poisoning, tool invocation abuse, MCP server compromises, and malicious agent deployment. The library currently maps <strong>81 skills</strong> to ATLAS techniques per the ATTACK_COVERAGE doc — though that doc references ATLAS v5.5.0, slightly newer than the README's v5.4. (Versioning is genuinely in flux.)</p>
+  <p>Key ATLAS techniques you'll see across library skills:</p>
+  <pre><code>AML.T0051  LLM Prompt Injection           (Execution)
+AML.T0054  LLM Jailbreak                  (Privilege Escalation)
+AML.T0088  Generate Deepfakes             (AI Attack Staging)
+AML.T0010  AI Supply Chain Compromise     (Initial Access)
+AML.T0020  Poison Training Data           (Resource Development)
+AML.T0070  RAG Poisoning                  (Persistence)
+AML.T0080  AI Agent Context Poisoning     (Persistence)
+AML.T0056  Extract LLM System Prompt      (Exfiltration)</code></pre>
+
+  <div class="callout">
+    <h4>Honesty: source-coverage gap</h4>
+    <p>Our wiki page for ATLAS notes the open question explicitly: <em>"Library overview README is the only direct ATLAS source; we lack a captured <code>mappings/atlas/README.md</code>. Confidence on technique-level claims is therefore limited."</em> Treat the technique counts and skill counts above as best-available, not authoritative — and verify against <a href="https://atlas.mitre.org/">atlas.mitre.org</a> when it matters. The two raw sources we do have disagree on ATLAS version (v5.4 vs v5.5.0); we don't know which is canonical for the current library state.</p>
+  </div>
+
+  <p>Even with thin sources, the practical guidance is clear: when you see an <code>AML.T0051</code> tag on a skill, the skill is touching prompt-injection defences. When you see <code>AML.T0070</code>, RAG poisoning. The IDs are stable enough to use; the tactic taxonomy and total counts are the parts we'd verify upstream before quoting in production.</p>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>ATLAS is "<strong>ATT&amp;CK for AI</strong>" — same shape, AI-specific TTPs, prefixed <code>AML.T0xxx</code>. Roughly 81 library skills carry ATLAS tags today. Source coverage in our raw corpus is thin; trust the technique IDs, verify the version numbers upstream.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>How does ATLAS relate to ATT&amp;CK structurally, and how do their identifiers differ?</li>
+    <li>Name three ATLAS techniques specific to LLM/agentic threats.</li>
+    <li>What's the open question in our ATLAS wiki page — what would you have to fix in our raw corpus to close the source gap?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-atlas.md">framework:mitre-atlas</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://atlas.mitre.org/">atlas.mitre.org</a></li>
+  </ul>
+</section>
+
+<section id="m5" class="module">
+  <div class="num">Module 05</div>
+  <h2>MITRE D3FEND</h2>
+  <p class="summary">The defensive-countermeasure inverse of ATT&amp;CK — what defenders do to harden, detect, isolate, deceive, evict, and restore.</p>
+
+  <p><strong>Why this module:</strong> ATT&amp;CK tells you what the adversary does; D3FEND tells you what to do about it. The two are paired by design — a D3FEND countermeasure declares which ATT&amp;CK technique it defends against. When a skill says "this defends against <code>T1059.001</code>", D3FEND is the framework giving that mapping a vocabulary. Same source-coverage caveat as ATLAS applies.</p>
+  <p><strong>Prerequisites:</strong> Module 2 (ATT&amp;CK).</p>
+
+  <h3>Core ideas</h3>
+  <p><a href="https://d3fend.mitre.org/">MITRE D3FEND</a> is an NSA-funded knowledge graph of defensive countermeasures — the inverse of ATT&amp;CK. Where ATT&amp;CK catalogs how adversaries attack, D3FEND catalogs how defenders respond across <strong>7 tactical categories</strong>:</p>
+  <pre><code>Model    (understand the system you're protecting)
+Harden   (reduce attack surface preemptively)
+Detect   (notice attacker activity)
+Isolate  (contain blast radius)
+Deceive  (lure & study the attacker)
+Evict    (remove attacker access)
+Restore  (recover to a known-good state)</code></pre>
+  <p>D3FEND v1.3 contains <strong>267 defensive techniques</strong> across those 7 categories. Critically, it is built on an OWL 2 ontology with a shared Digital Artifact layer that bidirectionally maps defensive countermeasures to offensive ATT&amp;CK techniques — making it the natural pairing framework for ATT&amp;CK mappings. In skill frontmatter, defensive countermeasures appear under <code>d3fend_techniques:</code>.</p>
+  <p>The library currently maps <strong>11 skills</strong> to D3FEND defensive countermeasures — the smallest-mapped of the five frameworks. Per the ATTACK_COVERAGE doc, each skill's <code>d3fend_techniques</code> field lists the top-5 most relevant defensive countermeasures derived from the skill's ATT&amp;CK technique tags. In other words, D3FEND mappings in the library are <em>derived</em> from ATT&amp;CK mappings, not authored independently.</p>
+  <p>Here is one of the few real D3FEND-tagged skills in the library — <code>analyzing-threat-actor-ttps-with-mitre-attack</code> — showing how the field is populated:</p>
+
+  <pre><code>---
+name: analyzing-threat-actor-ttps-with-mitre-attack
+domain: cybersecurity
+subdomain: threat-intelligence
+nist_csf:
+  - ID.RA-01
+  - ID.RA-05
+  - DE.CM-01
+  - DE.AE-02
+d3fend_techniques:
+  - Executable Denylisting
+  - Execution Isolation
+  - File Metadata Consistency Validation
+  - Content Format Conversion
+  - File Content Analysis
+---</code></pre>
+
+  <div class="callout">
+    <h4>Honesty: source-coverage gap + format inconsistency</h4>
+    <p>Our D3FEND wiki page flags two open questions. First: <em>"Library overview README is the only direct D3FEND source; we lack <code>mappings/d3fend/README.md</code> and any per-technique tables. The 11-skill count and derivation methodology need primary-source confirmation."</em> Second, the field format is inconsistent in the wild — <code>analyzing-threat-actor-ttps-with-mitre-attack</code> uses friendly names ("Executable Denylisting"), while the README example uses <code>D3-</code>-prefixed IDs ("D3-MA, D3-PSMD"). Both are accepted; expect both. Treat detailed technique-level claims as best-available.</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>D3FEND is the <strong>defensive twin of ATT&amp;CK</strong>: 267 techniques across 7 categories (Model · Harden · Detect · Isolate · Deceive · Evict · Restore). Library coverage is small (11 skills), the field accepts either friendly names or <code>D3-</code> IDs, and our raw sources are thin. Use D3FEND when you need to articulate <em>what defenders do</em> alongside ATT&amp;CK's <em>what attackers do</em>.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>Name the 7 D3FEND tactical categories. Which one is missing from ATT&amp;CK's vocabulary entirely?</li>
+    <li>How are D3FEND mappings derived in this library — authored independently, or computed from ATT&amp;CK tags?</li>
+    <li>If you see both <code>D3-MA</code> and "Executable Denylisting" as values for <code>d3fend_techniques</code>, what should you conclude about the field's expected format?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-d3fend.md">framework:mitre-d3fend</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://d3fend.mitre.org/">d3fend.mitre.org</a></li>
+  </ul>
+</section>
+
+<section id="m6" class="module">
+  <div class="num">Module 06</div>
+  <h2>NIST AI RMF</h2>
+  <p class="summary">The AI-risk-management framework — Govern, Map, Measure, Manage — that anchors the AI-risk story alongside cybersecurity, with regulatory teeth.</p>
+
+  <p><strong>Why this module:</strong> AI RMF is what bridges "this is a cybersecurity skill" and "this is an AI-systems-governance concern". It's also one of the few frameworks in this course that has direct regulatory weight — Colorado's AI Act gives organisations a legal safe harbour for complying with NIST AI RMF. If you build skills that touch model behaviour, deployment, or AI-system risk, you'll be tagging them here.</p>
+  <p><strong>Prerequisites:</strong> Module 3 (NIST CSF — same vocabulary family); Module 4 (ATLAS — adjacent AI threats).</p>
+
+  <h3>Core ideas</h3>
+  <p>The <a href="https://airc.nist.gov/AI_RMF">NIST AI Risk Management Framework</a> (AI RMF 1.0) defines <strong>4 core functions</strong> for trustworthy AI development:</p>
+  <pre><code>GOVERN    (policies, accountability, risk strategy)
+MAP       (context, AI capabilities, intended purpose)
+MEASURE   (test, evaluate, verify trustworthiness)
+MANAGE    (prioritize risk responses, monitor in production)</code></pre>
+  <p>Per our raw sources, AI RMF 1.0 has <strong>72 subcategories</strong> across the four functions. The <strong>GenAI Profile</strong> (AI 600-1, July 2024) adds <strong>12 risk categories</strong> specific to generative AI — including confabulation, data privacy, prompt injection, and supply-chain risks. The library tags AI-relevant skills with an <code>nist_ai_rmf:</code> frontmatter field listing the relevant subcategory IDs.</p>
+  <p>The regulatory angle matters: <strong>Colorado's AI Act</strong> (effective February 2026) provides a legal safe harbour for organisations complying with NIST AI RMF. That makes these mappings more than best-practice — they are direct compliance evidence. Other US states and several international regulators are watching the same framework, so investments in AI RMF tagging today have a growing payoff.</p>
+  <p>The library currently maps <strong>85 skills</strong> to NIST AI RMF subcategories. Coverage spans all 4 core functions: <code>GOVERN-1.1/6.1/6.2</code>, <code>MAP-5.1/5.2/1.6</code>, <code>MEASURE-2.5/2.7/2.8/2.11</code>, <code>MANAGE-2.4/3.1</code>. GenAI-specific subcategories applied include <code>GOVERN-6.1</code> and <code>GOVERN-6.2</code> (responsible deployment policies). Here's a real frontmatter example from <code>building-cloud-siem-with-sentinel</code>:</p>
+
+  <pre><code>---
+name: building-cloud-siem-with-sentinel
+domain: cybersecurity
+subdomain: cloud-security
+nist_ai_rmf:
+  - MEASURE-2.7
+  - MAP-5.1
+  - MANAGE-2.4
+atlas_techniques:
+  - AML.T0070   # RAG poisoning
+  - AML.T0066
+  - AML.T0082
+nist_csf:
+  - PR.IR-01
+  - ID.AM-08
+  - GV.SC-06
+  - DE.CM-01
+---</code></pre>
+
+  <div class="callout">
+    <h4>Honesty: source-coverage gap</h4>
+    <p>Same caveat as ATLAS and D3FEND. Our wiki page flags: <em>"Library overview README + ATTACK_COVERAGE coverage paragraph are the only AI RMF sources; we lack <code>mappings/nist-ai-rmf/README.md</code>. The 72 subcategories and 12 GenAI risk categories aren't enumerated in any raw file."</em> The function names and high-level structure are reliable; specific subcategory counts and the AI-RMF-vs-ATLAS interplay are open questions. Verify on <a href="https://airc.nist.gov/AI_RMF">airc.nist.gov</a> for production decisions.</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>AI RMF gives you the four-function lens for AI-system risk: <strong>Govern → Map → Measure → Manage</strong>. ~85 skills in the library carry <code>nist_ai_rmf:</code> tags today, and Colorado's AI Act makes those tags compliance-grade. Pair it mentally with ATLAS (the AI-threat catalogue) for full AI-security coverage.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>What are the 4 core AI RMF functions, and what does the GenAI Profile add on top?</li>
+    <li>Why is the Colorado AI Act safe-harbour provision relevant to <code>nist_ai_rmf</code> frontmatter tagging?</li>
+    <li>How does AI RMF differ in intent from MITRE ATLAS — same scope, or complementary lenses?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-nist-ai-rmf.md">framework:nist-ai-rmf</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://airc.nist.gov/AI_RMF">airc.nist.gov/AI_RMF</a></li>
+  </ul>
+</section>
+
+<section id="m7" class="module">
+  <div class="num">Module 07</div>
+  <h2>Cross-framework mapping in practice</h2>
+  <p class="summary">One skill, five frameworks: how to read every mapping a skill carries, infer the missing ones, and turn one playbook into evidence for compliance, detection, and purple-team work.</p>
+
+  <p><strong>Why this module:</strong> This is the value-prop module. You've now seen all five frameworks individually. The point of the library is that one well-written skill becomes <em>simultaneously</em> a detection-engineering artefact, a compliance attestation, an AI-risk control, and an offensive-defensive pairing — without writing five different documents. Here you learn to read that.</p>
+  <p><strong>Prerequisites:</strong> Modules 2&ndash;6 (all five frameworks).</p>
+
+  <h3>Core ideas</h3>
+  <p>The library README's headline example shows one skill mapped to all five: <code>analyzing-network-traffic-of-malware</code> declares <code>T1071</code> (ATT&amp;CK), <code>DE.CM</code> (NIST CSF), <code>AML.T0047</code> (ATLAS), <code>D3-NTA</code> (D3FEND), and <code>MEASURE-2.6</code> (AI RMF). One skill. Five compliance checkboxes. That's the library's bet.</p>
+  <p>But — and this is critical — most skills <strong>don't</strong> fill all five fields. Coverage tracks relevance, not a scoreboard. <code>acquiring-disk-image-with-dd-and-dcfldd</code> declares only <code>nist_csf</code> (no atlas/d3fend/ai_rmf/mitre_attack). <code>analyzing-threat-actor-ttps-with-mitre-attack</code> declares <code>nist_csf</code> + <code>d3fend_techniques</code> only — even though its body is entirely about ATT&amp;CK. <code>building-cloud-siem-with-sentinel</code> declares three frameworks (<code>nist_ai_rmf</code> + <code>atlas_techniques</code> + <code>nist_csf</code>) but no <code>d3fend</code> or <code>mitre_attack</code> field, even though its workflow body explicitly maps detection rules to ATT&amp;CK techniques. The mappings you can <em>see</em> are not the only mappings the skill <em>has</em>.</p>
+  <p>Here is the procedure for reading a skill across all five frameworks:</p>
+
+  <pre><code># Cross-framework reading procedure
+
+1. Read the frontmatter for explicit declarations
+   Look for: nist_csf, mitre_attack, atlas_techniques,
+             d3fend_techniques, nist_ai_rmf
+
+2. Read the body's "Workflow" and "Tools & Systems"
+   Implicit ATT&CK technique IDs often appear here even
+   when the frontmatter is silent. Look for T-numbers.
+
+3. Cross-walk via the mapping directory
+   mappings/mitre-attack/   per-technique → which skills
+   mappings/nist-csf/       per-subcategory → which skills
+   mappings/owasp/          OWASP → ATT&CK → CSF tables
+
+4. Classify intent
+   Offensive (red team / pentest)   vs.
+   Defensive (SOC / IR / threat hunt)
+
+5. Use ATT&CK Navigator to visualise
+   mappings/attack-navigator-layer.json (color-coded coverage)</code></pre>
+
+  <p>The cross-mapping payoff falls into four buckets: <strong>threat-informed defence</strong> (prioritise skills by real adversary behaviour), <strong>gap analysis</strong> (find uncovered techniques), <strong>purple-team exercises</strong> (pair offensive and defensive skills via shared ATT&amp;CK techniques), and <strong>agent-driven discovery</strong> (query skills by framework ID — "show me everything tagged <code>DE.CM-01</code>"). The library's mapping directories are bidirectional too: there's an OWASP→ATT&amp;CK table and an OWASP→CSF table, so web/app skills can be cross-walked between offensive web-vuln vocab and the broader frameworks.</p>
+
+  <div class="callout lab">
+    <h4>Lab — read a skill across all 5 frameworks</h4>
+    <p>Open <code>raw/2026-05-09-cybersec-skill-cloud-siem.md</code> in this repo. Then:</p>
+    <ol>
+      <li>List every framework field declared in the frontmatter and the value(s) for each.</li>
+      <li>Scan the body for ATT&amp;CK technique IDs that appear but are <em>not</em> in the frontmatter <code>mitre_attack:</code> field. (There are several — the body maps detection rules to ATT&amp;CK explicitly.)</li>
+      <li>Write a one-paragraph summary of what this skill teaches, organised by framework: ATT&amp;CK → CSF → ATLAS → D3FEND → AI RMF.</li>
+      <li>Identify which framework field is <em>missing</em>, and argue (one sentence) whether it should be filled or whether absence is correct.</li>
+    </ol>
+    <p>Repeat with <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code> — note how only <code>nist_csf</code> is declared, and decide whether you'd argue for adding <code>T1005</code> (Data from Local System) on a read-offensive interpretation.</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>Cross-framework mapping is the library's killer feature, but it's <strong>asymmetric</strong>: not every skill fills every field, and the body often carries technique IDs the frontmatter doesn't. Read both, infer the gaps, and don't penalise a skill for omitted-but-irrelevant frameworks — coverage tracks relevance.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>Quote the canonical "one skill, five frameworks" example from the README, including all five framework IDs.</li>
+    <li>Why does <code>building-cloud-siem-with-sentinel</code> not declare a <code>mitre_attack:</code> frontmatter field even though its body maps detection rules to ATT&amp;CK?</li>
+    <li>Name the four payoffs of cross-framework mapping (threat-informed defence, gap analysis, purple-team, agent-driven discovery) and give a one-line example of each.</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/concept-cross-mapping.md">concept:cross-mapping</a></li>
+    <li>Wiki: <a href="wiki/pattern-cross-mapping-in-practice.md">pattern:cross-mapping-in-practice</a></li>
+    <li>Wiki sample skills: <a href="wiki/skill-cloud-siem.md">skill:cloud-siem</a> · <a href="wiki/skill-ir-playbook.md">skill:ir-playbook</a> · <a href="wiki/skill-threat-actor-ttps.md">skill:threat-actor-ttps</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mappings-overview.md</code></li>
+  </ul>
+</section>
+
+<section id="m8" class="module">
+  <div class="num">Module 08</div>
+  <h2>Walk through a real skill</h2>
+  <p class="summary">End-to-end anatomy of a real SKILL.md — frontmatter, When-to-Use, Workflow, Verification — using <code>acquiring-disk-image-with-dd-and-dcfldd</code> from the library.</p>
+
+  <p><strong>Why this module:</strong> So far you've read frontmatter snippets in isolation. Here you read a complete SKILL.md as the agent does — front to back, deciding when to invoke it, what to run, and how to verify. After this module, any of the 754 skills should feel readable.</p>
+  <p><strong>Prerequisites:</strong> Module 3 (CSF — this skill leans heavily on <code>RS.AN</code>); Module 7 (cross-mapping reading procedure).</p>
+
+  <h3>Core ideas</h3>
+  <p>Every skill follows a consistent on-disk structure defined by the agentskills.io standard: a <code>SKILL.md</code> with YAML frontmatter + Markdown body, plus optional <code>references/</code>, <code>scripts/</code>, and <code>assets/</code> directories. The Markdown body itself follows a fixed contract: <strong>When to Use</strong> (trigger conditions), <strong>Prerequisites</strong> (tools/access), <strong>Workflow</strong> (step-by-step commands and decision points), <strong>Verification</strong> (how to confirm success). Many skills add <strong>Key Concepts</strong>, <strong>Tools &amp; Systems</strong>, <strong>Common Scenarios</strong>, and <strong>Output Format</strong>.</p>
+  <p>The skill we'll walk through is <code>acquiring-disk-image-with-dd-and-dcfldd</code>, from the digital-forensics subdomain. Use it when you need a forensic copy of a suspect drive: incident response, law-enforcement chain of custody, or before any destructive analysis.</p>
+
+  <h4>1. Frontmatter</h4>
+  <pre><code>---
+name: acquiring-disk-image-with-dd-and-dcfldd
+description: Create forensically sound bit-for-bit disk images using
+  dd and dcfldd while preserving evidence integrity through hash verification.
+domain: cybersecurity
+subdomain: digital-forensics
+tags:
+  - forensics
+  - disk-imaging
+  - evidence-acquisition
+  - dd
+  - dcfldd
+  - hash-verification
+version: '1.0'
+author: mahipal
+license: Apache-2.0
+nist_csf:
+  - RS.AN-01
+  - RS.AN-03
+  - DE.AE-02
+  - RS.MA-01
+---</code></pre>
+  <p>Read it like the agent does: <code>name</code> + <code>description</code> + <code>tags</code> are the discovery surface (~30 tokens). The agent loads the body only after the frontmatter scores high for the user's prompt. Note this skill declares <strong>only</strong> <code>nist_csf</code> — no atlas/d3fend/ai_rmf/mitre_attack. Coverage tracks relevance: forensic disk imaging is a Respond-and-Detect activity in CSF terms, and not natively an AI threat.</p>
+
+  <h4>2. When to Use</h4>
+  <p>Five trigger conditions, drawn directly from the SKILL.md:</p>
+  <ul>
+    <li>Forensic copy of a suspect drive for investigation</li>
+    <li>IR preserving volatile disk evidence before analysis</li>
+    <li>Legal proceedings requiring a verified bit-for-bit copy</li>
+    <li>Before any destructive analysis on a storage device</li>
+    <li>Imaging from physical drives, USB devices, or memory cards</li>
+  </ul>
+
+  <h4>3. Prerequisites</h4>
+  <p>Linux forensic workstation (SIFT, Kali, any distro); <code>dd</code> or <code>dcfldd</code>; <strong>write-blocker hardware or software write-blocking configured</strong> (this is the non-negotiable one); destination drive larger than source; root/sudo; SHA-256/MD5 utilities.</p>
+
+  <h4>4. Workflow (6 steps)</h4>
+  <p>Identify and write-protect the device → prepare destination + document the source → acquire with <code>dd</code> → acquire with <code>dcfldd</code> (preferred forensic method, with built-in hashing and split output) → verify integrity → document the acquisition. Here's Step 4, the heart of the skill — straight from the SKILL.md:</p>
+
+  <pre><code># Acquire image with built-in hashing and split output
+dcfldd if=/dev/sdb \
+   of=/cases/case-2024-001/images/evidence.dd \
+   hash=sha256,md5 \
+   hashwindow=1G \
+   hashlog=/cases/case-2024-001/hashes/acquisition_hashes.txt \
+   bs=4096 \
+   conv=noerror,sync \
+   errlog=/cases/case-2024-001/logs/dcfldd_errors.log
+
+# Acquire with verification pass
+dcfldd if=/dev/sdb \
+   of=/cases/case-2024-001/images/evidence.dd \
+   hash=sha256 \
+   hashlog=/cases/case-2024-001/hashes/verification.txt \
+   vf=/cases/case-2024-001/images/evidence.dd \
+   verifylog=/cases/case-2024-001/logs/verify.log</code></pre>
+
+  <h4>5. Verification</h4>
+  <p>Hash the acquired image, diff against the source pre-hash, re-hash the source after acquisition, and confirm no source-side changes. The skill's defining promise is "bit-for-bit with cryptographic proof of integrity" — and verification is the step where that promise is kept.</p>
+
+  <h4>6. Key Concepts &amp; Tools</h4>
+  <p>The SKILL.md body also includes a <strong>Key Concepts</strong> table (bit-for-bit copy, write blocker, hash verification, block size, <code>conv=noerror,sync</code>, chain of custody, split imaging, raw/dd format), a <strong>Tools &amp; Systems</strong> table (<code>dd</code>, <code>dcfldd</code>, <code>dc3dd</code>, <code>sha256sum</code>, <code>blockdev</code>, <code>hdparm</code>, <code>smartctl</code>, <code>lsblk</code>), four worked <strong>Common Scenarios</strong> (suspect laptop, USB drive, remote acquisition over SSH, failing drive with <code>ddrescue</code>), and an <strong>Output Format</strong> template for the final acquisition summary.</p>
+
+  <div class="callout lab">
+    <h4>Lab — walk it yourself</h4>
+    <p>Read the skill end-to-end at <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code>. Then answer:</p>
+    <ol>
+      <li>Without re-reading the frontmatter: which CSF function and category does this skill primarily map to, and why?</li>
+      <li>If you were imaging a failing drive (Scenario 4), what would you change in Step 3, and which extra tool does the skill recommend?</li>
+      <li>The Key Concepts table calls out <code>conv=noerror,sync</code>. What does that flag combination do, and why does forensics specifically need it?</li>
+      <li>Open question from our wiki: should this skill <em>also</em> be tagged with ATT&amp;CK <code>T1005</code> (Data from Local System)? Argue yes or no in one paragraph.</li>
+    </ol>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>Every SKILL.md follows the same four-section contract: <strong>When to Use → Prerequisites → Workflow → Verification</strong>. The frontmatter is the agent's discovery surface; the body is the playbook. Read in that order — frontmatter for relevance, body for execution — and any of the 754 skills opens up.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>Name the four mandatory body sections of every SKILL.md, in order.</li>
+    <li>Why does this disk-imaging skill declare only <code>nist_csf</code> and no other framework fields?</li>
+    <li>What is the difference between <code>dd</code> and <code>dcfldd</code> in this skill, and which does the skill prefer for forensic acquisition?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/pattern-skill-anatomy.md">pattern:skill-anatomy</a></li>
+    <li>Wiki: <a href="wiki/skill-acquire-disk-image.md">skill:acquire-disk-image</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code> (full SKILL.md captured)</li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/main/skills/acquiring-disk-image-with-dd-and-dcfldd/SKILL.md">live SKILL.md on GitHub</a></li>
+  </ul>
+</section>
+
+<section id="m9" class="module">
+  <div class="num">Module 09</div>
+  <h2>Build your own security skill</h2>
+  <p class="summary">From blank directory to PR-ready skill: pick a domain, write the frontmatter, fill the four body sections, add helpers, and validate.</p>
+
+  <p><strong>Why this module:</strong> The library exists because practitioners contribute. After this module you can author a SKILL.md from scratch, validate it against the agentskills.io standard, and submit a PR. The capstone (Module 10) builds on this directly.</p>
+  <p><strong>Prerequisites:</strong> Module 8 (you've read a complete SKILL.md); Module 7 (you can map across frameworks).</p>
+
+  <h3>Core ideas</h3>
+  <p>Authoring a skill is six decisions, taken in order:</p>
+  <ol>
+    <li><strong>Pick a domain and subdomain.</strong> 26 domains exist; the largest are cloud-security, threat-hunting, threat-intelligence, web-app-security, network-security. Smallest are deception-technology and compliance-governance. If you're filling a gap, look at the CSF coverage gaps from Module 3 (<code>GV.OC</code>, <code>GV.PO</code>, <code>PR.AT</code>, <code>RC.RP</code>/<code>RC.CO</code>) — the library team has flagged these.</li>
+    <li><strong>Write the frontmatter.</strong> <code>name</code> in kebab-case (1&ndash;64 chars), keyword-rich <code>description</code>, <code>domain</code>, <code>subdomain</code>, <code>tags</code> array, <code>version</code>, <code>author</code>, <code>license: Apache-2.0</code>. Then add framework mappings only where genuinely relevant.</li>
+    <li><strong>Fill the four body sections.</strong> When to Use (trigger conditions, ~5 bullets), Prerequisites (tools + access), Workflow (numbered steps, real shell commands), Verification (how to confirm success).</li>
+    <li><strong>Add references/.</strong> <code>references/standards.md</code> for the framework mappings (especially ATT&amp;CK details — these often live here, not in frontmatter), <code>references/workflows.md</code> for deeper context.</li>
+    <li><strong>Add scripts/.</strong> If your skill has a repeatable computational step, encapsulate it as <code>scripts/&lt;name&gt;.py</code> or <code>.sh</code>. Real practitioners ship working code, not pseudocode.</li>
+    <li><strong>Validate and PR.</strong> Conformance to agentskills.io is enforced by upstream review: every PR is reviewed for technical accuracy and standard compliance within 48 hours.</li>
+  </ol>
+
+  <p>Here's a stub skeleton — copy this, rename, and fill in. Frontmatter mappings are <em>optional</em> per framework: only declare what genuinely applies. Coverage tracks relevance, not a checklist.</p>
+
+  <pre><code># &lt;skills/&gt;your-skill-name/SKILL.md
+---
+name: your-skill-name
+description: One sentence. Keyword-rich, written for agent discovery.
+  Mention the tools, the technique, and the trigger condition.
+domain: cybersecurity
+subdomain: &lt;pick from the 26&gt;
+tags:
+  - &lt;3-7 specific tags an agent would search on&gt;
+version: '1.0'
+author: &lt;your-handle&gt;
+license: Apache-2.0
+# Framework mappings — declare only what applies. Coverage tracks relevance.
+nist_csf:
+  - &lt;e.g. DE.CM-01&gt;
+mitre_attack:
+  - &lt;e.g. T1078&gt;
+# atlas_techniques:    # only if AI/ML threats are in scope
+# d3fend_techniques:   # if you have defensive-technique mappings
+# nist_ai_rmf:         # if AI risk management applies
+---
+
+# &lt;Title — same as `name` but human-readable&gt;
+
+## When to Use
+- Trigger condition 1 (concrete, not abstract)
+- Trigger condition 2
+- ...
+
+## Prerequisites
+- Tools (with versions)
+- Access (root? cloud creds? specific platform?)
+- Knowledge assumed
+
+## Workflow
+
+### Step 1: &lt;action verb + outcome&gt;
+```bash
+# real shell commands here
+```
+
+### Step 2: ...
+
+## Verification
+- How to confirm success: hash match, diff output, log entry, etc.
+- What "done" looks like.
+
+## Key Concepts (optional)
+| Concept | Description |
+
+## Tools &amp; Systems (optional)
+| Tool | Purpose |
+
+## Common Scenarios (optional)
+**Scenario 1:** ...
+
+## Output Format (optional)
+```
+&lt;template for the artefact the skill produces&gt;
+```</code></pre>
+
+  <p>One critical detail from our wiki: <strong>frontmatter mapping fields are populated unevenly per skill</strong>. Real examples — <code>acquiring-disk-image-with-dd-and-dcfldd</code> declares only <code>nist_csf</code>; <code>building-incident-response-playbook</code> declares <code>mitre_attack</code> + <code>nist_csf</code>; <code>building-cloud-siem-with-sentinel</code> declares <code>nist_csf</code> + <code>atlas_techniques</code> + <code>nist_ai_rmf</code>. Don't fake mappings to look comprehensive. Be honest about scope.</p>
+
+  <p>Also note: ATT&amp;CK technique mappings are sometimes documented in <code>references/standards.md</code> or in the ATT&amp;CK Navigator layer rather than in frontmatter. Both are accepted. The <code>d3fend_techniques</code> field accepts both friendly names ("Executable Denylisting") and <code>D3-</code>-prefixed IDs ("D3-MA"). Pick one and be consistent within a skill.</p>
+
+  <div class="callout lab">
+    <h4>Lab — draft your own skill</h4>
+    <ol>
+      <li>Pick a security task you've actually performed (or watched a teammate perform). Don't invent.</li>
+      <li>Choose a domain/subdomain. Write the <code>name</code> and <code>description</code>. Read them out loud — does the description make sense to someone who's never met your task before?</li>
+      <li>List 5 trigger conditions for "When to Use". If you can't list 5, your skill is too narrow — generalise or pick a different task.</li>
+      <li>Write the Workflow as numbered steps with real shell commands. Test the commands.</li>
+      <li>Add a Verification section. If you can't describe what "done" looks like, your skill isn't a skill yet — it's a wish.</li>
+      <li>Map the skill to as many of the 5 frameworks as <em>genuinely</em> apply. Leave the rest blank. Open <a href="https://attack.mitre.org/">attack.mitre.org</a> and <a href="https://www.nist.gov/cyberframework">nist.gov/cyberframework</a> for ID lookup.</li>
+    </ol>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>A skill is a <strong>practitioner playbook expressed as a directory</strong>: <code>SKILL.md</code> + <code>references/</code> + <code>scripts/</code> + <code>assets/</code>. Frontmatter is keyword-rich for discovery; body follows the When-to-Use / Prerequisites / Workflow / Verification contract; framework mappings declared only where genuinely relevant.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>What are the four mandatory body sections, and what's the role of each?</li>
+    <li>Should you declare all five framework mapping fields in every skill? Why or why not?</li>
+    <li>Where can ATT&amp;CK technique mappings live other than frontmatter, and why might you choose that over <code>mitre_attack:</code>?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/pattern-skill-anatomy.md">pattern:skill-anatomy</a></li>
+    <li>Wiki: <a href="wiki/pattern-installing-skills.md">pattern:installing-skills</a></li>
+    <li>Wiki: <a href="wiki/concept-agentskills-io-standard.md">concept:agentskills-io-standard</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · all sample skills under <code>raw/2026-05-09-cybersec-skill-*.md</code></li>
+    <li>Upstream: <a href="https://agentskills.io">agentskills.io</a> · <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills">existing skills as reference</a></li>
+  </ul>
+</section>
+
+<section id="m10" class="module">
+  <div class="num">Module 10</div>
+  <h2>Capstone — Ship one skill mapped to all 5 frameworks</h2>
+  <p class="summary">Final project: produce one production-grade security skill — SKILL.md, frontmatter mapped to all five frameworks (where honestly applicable), helper scripts, references, and a working install in your AI agent of choice.</p>
+
+  <p><strong>Why this module:</strong> You've toured the frameworks (modules 2&ndash;6), seen them composed (module 7), walked a real skill (module 8), and learned the authoring shape (module 9). The capstone proves you can ship. One skill. End-to-end. Reviewed against the agentskills.io standard the same way the upstream library reviews PRs.</p>
+  <p><strong>Prerequisites:</strong> Modules 1&ndash;9.</p>
+
+  <h3>Core ideas</h3>
+  <p>The capstone is one skill — a directory you commit to a public repo (or a fork of <code>mukul975/Anthropic-Cybersecurity-Skills</code> if you intend to upstream). It must produce <strong>five concrete deliverables</strong>:</p>
+
+  <ol>
+    <li><strong>SKILL.md spec.</strong> A single Markdown file with YAML frontmatter on top, then the four-section body (When to Use, Prerequisites, Workflow, Verification). Add Key Concepts / Tools &amp; Systems / Common Scenarios / Output Format if they help. The <code>description</code> field is keyword-rich and written for agent discovery, not human marketing.</li>
+
+    <li><strong>Frontmatter mapped to all 5 frameworks — with honesty.</strong> Declare <code>mitre_attack</code>, <code>nist_csf</code>, <code>atlas_techniques</code>, <code>d3fend_techniques</code>, and <code>nist_ai_rmf</code> <em>where the skill genuinely applies</em>. Where it doesn't, omit the field and add a one-line comment in the SKILL.md body explaining why. Faking mappings to hit five-of-five is a fail; honest scoping is a pass. The library itself does this — <code>acquiring-disk-image-with-dd-and-dcfldd</code> ships with only <code>nist_csf</code> declared, and that's correct.</li>
+
+    <li><strong>1+ helper script in <code>scripts/</code>.</strong> A working, executable script — <code>.py</code>, <code>.sh</code>, or whatever fits — that automates a repeatable step from your Workflow. Real code, runs on a clean machine, has a one-line usage comment.</li>
+
+    <li><strong>≥1 reference document in <code>references/</code>.</strong> At minimum a <code>references/standards.md</code> that fleshes out the framework mappings — especially the ATT&amp;CK technique IDs in detail, since those often live here rather than in frontmatter. Add <code>references/workflows.md</code> for deeper context if the body Workflow needs it.</li>
+
+    <li><strong>The skill installs and runs in your AI agent of choice.</strong> Clone or symlink your skill directory into the right location for Claude Code / Copilot / Cursor / Gemini CLI / Cline / any MCP-compatible agent. Prove it: ask the agent a question that should trigger your skill, and confirm it loads the SKILL.md and follows the Workflow.</li>
+  </ol>
+
+  <h4>Suggested capstone topics</h4>
+  <p>Aim for a <em>real</em> task — something you've done, or your team has done. The library's gaps are good targets:</p>
+  <ul>
+    <li><strong>CSF gap fillers:</strong> <code>GV.OC</code> (Organisational Context), <code>GV.PO</code> (Policy), <code>PR.AT</code> (Awareness/Training beyond phishing), <code>RC.RP</code>/<code>RC.CO</code> (recovery and recovery-communication). Recover function is the shallowest at ~29 skills.</li>
+    <li><strong>ATLAS / agentic-AI:</strong> a defender-side skill for prompt-injection detection, RAG-content provenance verification, MCP-server-supply-chain audit, or AI-agent context-poisoning detection (<code>AML.T0080</code>).</li>
+    <li><strong>D3FEND-first:</strong> the library only has 11 skills with D3FEND tags. A defensive-countermeasure-driven skill — Harden / Detect / Isolate / Deceive / Evict / Restore — would be unusually well-positioned to fill that gap.</li>
+    <li><strong>Threat-informed pair:</strong> pick one ATT&amp;CK technique from the top-10 list (PowerShell, Process Injection, Kerberoasting, etc.) and write a defender skill that pairs to it. Cite the offensive technique in the body, declare the defensive D3FEND countermeasures in frontmatter.</li>
+  </ul>
+
+  <h4>Done-when checklist</h4>
+  <pre><code>[ ] Directory: skills/&lt;your-skill-name&gt;/
+[ ] SKILL.md present, four body sections filled
+[ ] Frontmatter: name, description, domain, subdomain, tags,
+    version, author, license: Apache-2.0
+[ ] Framework mappings declared where applicable (1-5 of 5)
+[ ] Skipped frameworks documented in the body with rationale
+[ ] scripts/ contains ≥1 working helper script
+[ ] references/ contains ≥1 reference doc (standards.md minimum)
+[ ] Skill loads in your AI agent of choice
+[ ] Agent successfully invokes the Workflow on a test prompt
+[ ] (Optional) PR submitted upstream to mukul975/Anthropic-Cybersecurity-Skills</code></pre>
+
+  <div class="callout lab">
+    <h4>Lab — ship the capstone</h4>
+    <p>Allocate 2&ndash;3 sessions. Suggested split:</p>
+    <ol>
+      <li><strong>Session 1 (1&ndash;2 h):</strong> Pick the task. Draft the frontmatter and "When to Use" + "Prerequisites" sections. Decide which of the 5 framework fields apply and which you'll honestly omit.</li>
+      <li><strong>Session 2 (2&ndash;3 h):</strong> Write the Workflow with real commands. Build the helper script in <code>scripts/</code>. Write <code>references/standards.md</code>. Write the Verification section.</li>
+      <li><strong>Session 3 (1&ndash;2 h):</strong> Install the skill in your agent. Run the test prompt. Iterate on the description and tags until the agent reliably picks up the skill on the first try. (Optional) open a PR upstream.</li>
+    </ol>
+    <p>When you ship, use the done-when checklist above as your final review pass. If any item is unchecked, you're not done.</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>Takeaway</h4>
+    <p>You now have a skill in production: <strong>one playbook, declared across the right frameworks, runnable by any agentskills.io-compatible agent</strong>. That's the same artefact the 754-skill library is made of. You've gone from reader to author — and the library accepts contributions.</p>
+  </div>
+
+  <h3>Check yourself</h3>
+  <ol>
+    <li>Why is "honestly omit a framework field" a passing capstone, while "declare all five even if some don't apply" is a fail?</li>
+    <li>Where in your skill directory does the ATT&amp;CK technique detail live — frontmatter, body, or <code>references/standards.md</code> — and why might you choose each location?</li>
+    <li>What's the agent-side test that proves your skill is actually usable, beyond passing local validation?</li>
+  </ol>
+
+  <h3>Going further</h3>
+  <ul>
+    <li>Wiki: <em>(synthesises all 15 wiki pages)</em> — start with <a href="wiki-index.md">wiki-index</a></li>
+    <li>Source: all of <code>raw/</code>, especially the seven sample SKILL.md captures</li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> (PR conventions) · <a href="https://agentskills.io">agentskills.io</a> (standard reference)</li>
+  </ul>
+
   <div class="footer-nav">
     <a href="#m1">↑ Back to top</a>
     <a href="index.html">Portal home →</a>
   </div>
 </section>
-
-<!-- TODO: add modules m4 through m12 following the same pattern -->
 
 </main>
 </div>
