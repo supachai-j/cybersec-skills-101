@@ -4,18 +4,31 @@
 
 ## 1. Domain
 
-Course on the Anthropic-Cybersecurity-Skills library — 754 production-grade skills mapped to 5 frameworks (MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF). Students learn the frameworks, the cross-mappings, and how to design and ship their own skills.
+Course on the [Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) library — 754 production-grade skills mapped to 5 frameworks (MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF). Students learn the frameworks, the cross-mappings, and how to design and ship their own skills.
+
+Core domain pillars:
+- **The library** — agentskills.io-standard skills as portable units of agent behavior
+- **The 5 frameworks** — taxonomies that classify what each skill does
+- **Cross-mapping** — single skill expressed across multiple frameworks
+- **Skill anatomy** — frontmatter + scripts + references that compose a SKILL.md
+- **AI-agent integration** — Claude Code, Copilot, Cursor, Gemini CLI, etc.
 
 ## 2. Entity catalogue
 
-Edit this table to fit your domain. Keep the type set small and stable.
+Keep the type set small and stable.
 
 | type | id pattern | gets its own page? | notes |
 |---|---|---|---|
-| `concept` | `concept:<kebab>` | yes | core ideas, definitions, mental models |
-| `feature` | `feature:<kebab>` | yes | concrete features / capabilities |
-| `pattern` | `pattern:<kebab>` | yes | reusable patterns, workflows |
-| `tool` | `tool:<name>` | yes | tooling specific to your domain |
+| `concept` | `concept:<kebab>` | yes | core ideas: skill, library, agentskills.io standard, cross-mapping |
+| `framework` | `framework:<kebab>` | yes | the 5 frameworks (ATT&CK, NIST CSF, ATLAS, D3FEND, AI RMF); each gets a page |
+| `tactic` | `tactic:<framework>-<kebab>` | optional | high-level adversary or defense category within a framework |
+| `technique` | `technique:<framework>-<id>` | optional | specific method (e.g. T1078 in ATT&CK); usually grouped, not paged individually |
+| `skill` | `skill:<kebab>` | yes (sample only) | a unit of agent behavior; we page sample skills only — not all 754 |
+| `domain` | `domain:<kebab>` | optional | security domain category (forensics, malware, IR, cloud, etc.) |
+| `pattern` | `pattern:<kebab>` | yes | reusable workflows: cross-mapping, skill design, library install |
+| `tool` | `tool:<name>` | yes | tooling: dd, Volatility, apktool, Sentinel, MITRE Navigator, etc. |
+| `feature` | `feature:<kebab>` | yes | library capabilities (skill discovery, MCP integration) |
+| `person` | `person:<kebab>` | no | skill authors, framework maintainers — usually metadata only |
 | `decision` | `decision:<date>-<slug>` | yes | ADRs / authoritative decisions |
 | `source` | `source:<kebab>` | no | reference only — links from raw/ |
 
@@ -26,6 +39,11 @@ Edit this table to fit your domain. Keep the type set small and stable.
 - `composes` — A is built from / orchestrates B
 - `alternative-to` — A and B solve overlapping problems
 - `extends` — A is a specialisation of B
+- `maps-to` — skill A maps to framework technique/category B (the most-used relation in this wiki)
+- `attacks-via` — A is an offensive technique using/within B (for ATT&CK / ATLAS pages)
+- `defends-against` — A is a defensive countermeasure against B (for D3FEND pages)
+- `categorized-as` — A belongs to taxonomy/domain B
+- `complements` — A and B are different frameworks that together cover overlapping ground
 - `supersedes` — new claim/decision replaces older one (old stays, marked stale)
 - `contradicts` — flagged for Lint to resolve
 - `cites` — A draws evidence from source B
