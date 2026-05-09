@@ -3,75 +3,634 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cybersec Skills 101 ภาษาไทย — สไลด์ (TH)</title>
+<title>Cybersec Skills 101 — สไลด์ (TH)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" />
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css" />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <style>
   :root { --accent: #d97757; --accent2: #5d8aa8; --muted: #9aa0a6; }
-  .reveal { font-family: "Noto Sans Thai","Inter",system-ui,sans-serif; font-size: 28px; }
-  .reveal h1, .reveal h2, .reveal h3 { font-weight: 600; text-transform: none; line-height: 1.25; }
-  .reveal h1 { color: var(--accent); font-size: 2em; }
-  .reveal h2 { color: var(--accent); font-size: 1.3em; margin-bottom: 0.35em; }
-  .reveal h3 { color: var(--accent2); font-size: 1em; }
-  .reveal section { text-align: left; line-height: 1.5; }
+  .reveal { font-family: "Noto Sans Thai","Inter","Segoe UI",system-ui,sans-serif; font-size: 28px; }
+  .reveal section { line-height: 1.5; }
+  .reveal pre { font-family: "JetBrains Mono","Menlo",monospace; line-height: 1.4; }
+  .term-en { color: var(--muted); font-style: italic; font-size: 0.9em; }
+  .reveal h1, .reveal h2, .reveal h3 { font-weight: 600; text-transform: none; letter-spacing: -0.01em; line-height: 1.2; }
+  .reveal h1 { color: var(--accent); font-size: 2.2em; }
+  .reveal h2 { color: var(--accent); font-size: 1.35em; margin-bottom: 0.35em; }
+  .reveal h3 { color: var(--accent2); font-size: 1.05em; }
+  .reveal section { text-align: left; }
   .reveal .center { text-align: center; }
-  .reveal pre { font-size: 0.46em; box-shadow: none; border-left: 3px solid var(--accent);
-    font-family: "JetBrains Mono",monospace; line-height: 1.4; margin: 0.4em auto; max-width: 100%; }
+  .reveal pre { font-size: 0.46em; box-shadow: none; border-left: 3px solid var(--accent); margin: 0.4em auto; max-width: 100%; }
   .reveal pre code { padding: 0.6em 0.8em; }
-  .reveal code { background: rgba(217,119,87,0.12); padding: 0 4px; border-radius: 3px;
-    font-family: "JetBrains Mono",monospace; font-size: 0.92em; }
-  .reveal .muted { color: var(--muted); font-size: 0.78em; line-height: 1.5; }
+  .reveal code { background: rgba(217,119,87,0.12); padding: 0 4px; border-radius: 3px; font-size: 0.95em; }
+  .reveal table { font-size: 0.6em; border-collapse: collapse; margin: 0.4em auto; }
+  .reveal th, .reveal td { padding: 5px 10px; border-bottom: 1px solid #444; vertical-align: top; }
+  .reveal th { color: var(--accent); font-weight: 600; }
+  .reveal .muted { color: var(--muted); font-size: 0.78em; }
   .reveal .pill { display: inline-block; padding: 2px 10px; border-radius: 999px;
     background: rgba(217,119,87,0.18); color: var(--accent); font-size: 0.6em; margin-right: 6px; }
   .reveal ul, .reveal ol { padding-left: 1.2em; }
-  .reveal ul li, .reveal ol li { margin: 0.2em 0; line-height: 1.5; }
-  .reveal .big { font-size: 1.15em; line-height: 1.45; }
+  .reveal ul li, .reveal ol li { margin: 0.18em 0; line-height: 1.5; }
+  .reveal .big { font-size: 1.15em; line-height: 1.5; }
   .reveal .quote { font-style: italic; border-left: 3px solid var(--accent);
-    padding-left: 0.8em; color: #ddd; font-size: 0.85em; line-height: 1.55; margin: 0.5em 0; }
+    padding-left: 0.8em; color: #ddd; font-size: 0.85em; margin: 0.5em 0; }
   .reveal .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; }
   .reveal .card { background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent2);
-    padding: 0.7em 0.9em; border-radius: 6px; font-size: 0.78em; line-height: 1.55; }
+    padding: 0.7em 0.9em; border-radius: 6px; font-size: 0.78em; line-height: 1.5; }
   .reveal .card h3 { margin: 0 0 0.3em; font-size: 1em; }
 </style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
 
+<!-- 1. TITLE -->
 <section class="center">
-  <h1>Cybersec Skills 101 ภาษาไทย</h1>
-  <h3 style="color: #ddd">เข้าใจ 5 framework เบื้องหลัง 754 cybersecurity skill สำหรับ AI agent</h3>
-  <p class="muted">v1 · สไลด์สำหรับวิทยากร</p>
-  <p><span class="pill">TH</span><span class="pill">มี English ด้วย</span></p>
+  <h1>Cybersec Skills 101</h1>
+  <h3 style="color: #ddd">เรียนรู้ 5 frameworks ที่อยู่เบื้องหลัง 754 cybersecurity skills สำหรับ AI agents</h3>
+  <p class="muted">v1 · สไลด์สำหรับสอนแบบ instructor-led</p>
+  <p><span class="pill">TH</span><span class="pill">also in English</span></p>
+  <aside class="notes">
+    เอ้า ยินดีต้อนรับครับ. นี่คือ Cybersec Skills 101. เราจะใช้เวลาช่วงนี้ดู library หนึ่งตัวด้วยกัน. เจ็ดร้อยห้าสิบสี่ cybersecurity skills เขียนขึ้นมาเพื่อ A-I agents ทั้งหมด. ห้า frameworks ในวงการถูกร้อยเข้าไปในทุก skill. จบคอร์สนี้คุณจะอ่าน skills เป็น map เข้ากรอบเป็น และเขียน skill ของตัวเองได้. ไปกันเลย.
+  </aside>
 </section>
 
+<!-- 2. AGENDA -->
 <section>
-  <h2>หัวข้อในหลักสูตร</h2>
+  <h2>หัวข้อที่จะเรียน</h2>
   <ol>
-    <li>หลักการที่ 1</li>
-    <li>หลักการที่ 2</li>
-    <li>หลักการที่ 3</li>
-    <li>หลักการที่ 4</li>
+    <li>Library — มันคืออะไร ทำไมต้องมี</li>
+    <li>MITRE ATT&amp;CK — มุมของฝั่งโจมตี</li>
+    <li>NIST CSF 2.0 — มุมของ lifecycle</li>
+    <li>ATLAS, D3FEND, AI RMF — มุมของ A-I และฝั่งป้องกัน</li>
+    <li>Cross-mapping — หนึ่ง skill ห้า frameworks</li>
+    <li>เดินดู skill จริง แล้วลองเขียนของตัวเอง</li>
   </ol>
-  <p class="muted">เมื่อจบ ผู้เรียนจะสามารถ ____ ได้</p>
+  <p class="muted">สิบโมดูล ปิดท้ายด้วย capstone</p>
+  <aside class="notes">
+    นี่คือรูปร่างของวันนี้. เริ่มกว้างที่ตัว library ก่อน. แล้วเดินทีละ framework ทีละมุม. พอครบทั้งห้าเราจะประกอบกลับเข้าไปใหม่. หลังจากนั้นเปิด skill จริงมาอ่านบรรทัดต่อบรรทัด. ปิดด้วยการให้คุณเขียน skill ของตัวเอง. ไม่ต้องท่องลำดับนะครับ แค่รับรู้จังหวะของมัน.
+  </aside>
 </section>
 
+<!-- 3. WHY -->
 <section>
-  <h2>นิยาม</h2>
-  <p class="big">นิยามของหัวข้อ — ชัดเจน ไม่ผูกกับเจ้าใดเจ้าหนึ่ง</p>
+  <h2>ทำไมต้องมีคอร์สนี้</h2>
+  <p class="quote">L-L-M ทั่วไปเขียน code ได้. แต่สืบสวน incident จริงไม่ได้.</p>
   <ul>
-    <li>ข้อเท็จจริงที่ 1</li>
-    <li>ข้อเท็จจริงที่ 2</li>
+    <li>analyst ระดับ senior ไม่ถามว่า "ใช้ tool อะไร" — แต่ถามว่า "ตอนไหน ทำไม ต่อยังไง"</li>
+    <li>การตัดสินใจแบบนั้นอยู่ใน playbook ไม่ใช่ใน model</li>
+    <li>Library encode playbook พวกนี้เพื่อให้ agent ใช้ได้</li>
   </ul>
+  <aside class="notes">
+    ดูนะ. Model ของคุณเขียน code เก่งมาก. แต่พอเอาไปใส่ใน incident จริงมันแข็งทื่อเลย. Senior analyst ไม่ได้สุ่มหยิบ tool. เขาเดินตาม workflow. ตอนไหนต้อง image disk ตอนไหนต้องไปดู memory ตอนไหนต้องโทรหา legal. การตัดสินใจพวกนั้นอยู่ใน playbook ที่คนทำงานจริงเขียนไว้. Library เก็บ playbook พวกนี้ไว้ให้ agent ของคุณยืมประสบการณ์ใช้.
+  </aside>
 </section>
 
+<!-- 4. M1 — DEFINITION -->
+<section>
+  <h2>โมดูล 1 — library คืออะไร</h2>
+  <p class="big">Library แบบ open-source ของ cybersecurity skills ออกแบบมาเพื่อ A-I agents map เข้ากับ 5 frameworks ในวงการ</p>
+  <ul>
+    <li>754 skills ระดับ production ใช้ license Apache-2.0</li>
+    <li>26 security domains — cloud, threat hunting, forensics และอื่นๆ</li>
+    <li>Repo: <code>mukul975/Anthropic-Cybersecurity-Skills</code></li>
+  </ul>
+  <aside class="notes">
+    OK งั้นสรุปแบบบรรทัดเดียว. มันคือ library เปิดของ cybersecurity skills เขียนแบบที่ A-I agent หยิบไปใช้งานได้ทันที. License Apache สอง. วันนี้มีเจ็ดร้อยห้าสิบสี่ skills. ยี่สิบหก domain ตั้งแต่ cloud security ถึง digital forensics. Repo อยู่บน GitHub ที่ mukul nine seven five Anthropic Cybersecurity Skills. นั่นคือบ้านหลักของทุกอย่างที่เราจะคุยกัน.
+  </aside>
+</section>
+
+<!-- 5. M1 — COUNTS -->
+<section>
+  <h2>ตัวเลขที่สำคัญ</h2>
+  <table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Skills ทั้งหมด</td><td>754</td></tr>
+    <tr><td>Domains</td><td>26</td></tr>
+    <tr><td>Tokens สแกนหนึ่ง skill</td><td>~30</td></tr>
+    <tr><td>Tokens โหลดเต็มหนึ่ง skill</td><td>500–2,000</td></tr>
+  </table>
+  <p class="muted">Progressive disclosure. Frameworks สูงสุด 5 ต่อ skill. สแกน 754 ได้ในรอบเดียว.</p>
+  <aside class="notes">
+    ทีนี้นะ ทริคที่ทำให้มันสเกลได้คือทุก skill มีสองชั้น. ชั้นแรกคือ frontmatter เล็กๆ ด้านบน ประมาณสามสิบ tokens. แค่นั้นพอให้ agent ตัดสินใจว่า skill นี้เกี่ยวข้องไหม. ชั้นที่สองคือ body เต็ม ห้าร้อยถึงสองพัน tokens โหลดเฉพาะเวลาจำเป็น. agent ของคุณก็เลยกวาดทั้งเจ็ดร้อยห้าสิบสี่ skills ในรอบเดียวได้โดยไม่กิน context window. นั่นคือ progressive disclosure ในการทำงานจริง.
+  </aside>
+</section>
+
+<!-- 6. M1 — STANDARD -->
+<section>
+  <h2>มาตรฐาน agentskills.io</h2>
+  <ul>
+    <li>Open standard สำหรับ agent skills ที่ย้ายข้ามแพลตฟอร์มได้</li>
+    <li>YAML frontmatter — ค้นเจอภายในวินาที</li>
+    <li>Markdown body — ทำงานเป็น step-by-step</li>
+    <li>Reference files — context เชิงลึกทางเทคนิค</li>
+    <li>ทำงานแบบ zero-config บนแพลตฟอร์ม A-I 26+ ตัว</li>
+  </ul>
+  <p class="muted">agentskills dot io นิยามรูปร่าง. Library ทำตาม.</p>
+  <aside class="notes">
+    ทีนี้ทำไมมันถึงทำงานข้ามแพลตฟอร์มได้. เพราะมันทำตาม open standard ที่ชื่อว่า agentskills dot i-o. มาตรฐานเรียบง่าย. YAML ด้านบน. Markdown ตรงกลาง. Reference files อยู่ข้างๆ. แค่นั้น. ไม่มี vendor lock-in ไม่มี runtime พิเศษ. ถ้า agent ของคุณรองรับ standard นี้ skills โหลดทันทีโดยไม่ต้อง config. Claude Code Copilot Cursor Gemini agents ที่รองรับ M-C-P ใช้รูปร่างเดียวกันหมด.
+  </aside>
+</section>
+
+<!-- 7. M1 — INSTALL -->
+<section>
+  <h2>ติดตั้งด้วยคำสั่งเดียว</h2>
+<pre><code class="language-bash"># recommended
+npx skills add mukul975/Anthropic-Cybersecurity-Skills
+
+# fallback — clone it
+git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+cd Anthropic-Cybersecurity-Skills</code></pre>
+  <p class="muted">ใช้ได้บน Claude Code, Copilot, Cursor, Gemini CLI, Cline, MCP agents.</p>
+  <aside class="notes">
+    ไม่ต้อง build step. ไม่ต้องมี runtime. คำสั่งเดียวแล้ว agent ของคุณก็มีเจ็ดร้อยห้าสิบสี่ skills ให้ใช้. ทางที่แนะนำคือ n-p-x skills add. ถ้าไม่ถนัดแบบนั้น git clone ตรงๆ ก็ใช้ได้. พอลงดิสก์แล้ว agent จะสแกน frontmatter ทุก prompt และโหลดเฉพาะที่ต้องใช้. ลองบนเครื่องตัวเองหลังจบ session นี้เลยนะ.
+  </aside>
+</section>
+
+<!-- 8. M2 — INTRO -->
+<section>
+  <h2>โมดูล 2 — MITRE ATT&amp;CK</h2>
+  <p class="quote">ฐานความรู้ระดับโลกเรื่องพฤติกรรมของ cyber adversary</p>
+  <ul>
+    <li>"how" ของการโจมตีในโลกจริง</li>
+    <li>14 tactics (the why) → techniques (the how) → sub-techniques</li>
+    <li>Framework ที่ถูก map มากที่สุดใน library</li>
+  </ul>
+  <aside class="notes">
+    OK framework ที่หนึ่ง. M-I-T-R-E A-T-T-and-C-K. คิดเหมือนสารานุกรมของท่าโจมตี. Tactics ตอบคำถามว่า why ทำไมศัตรูทำสิ่งนี้ตอนนี้. Techniques ตอบ how. Sub-techniques ลงรายละเอียด. มันเป็น framework ที่โตที่สุดในห้าตัว และ map หนาแน่นที่สุดใน library. ถ้าจะเรียนแค่ตัวเดียว ขอให้เป็นตัวนี้ก่อน.
+  </aside>
+</section>
+
+<!-- 9. M2 — TACTICS -->
+<section>
+  <h2>14 Enterprise tactics</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>เข้าไปและอยู่ต่อ</h3>
+      Reconnaissance · Resource Development · Initial Access · Execution · Persistence · Privilege Escalation
+    </div>
+    <div class="card">
+      <h3>ปฏิบัติการและสร้างความเสียหาย</h3>
+      Defense Evasion · Credential Access · Discovery · Lateral Movement · Collection · C2 · Exfiltration · Impact
+    </div>
+  </div>
+  <p class="muted">v19 (เมษายน 2026) แยก Defense Evasion เป็น Stealth + Impair Defenses</p>
+  <aside class="notes">
+    สิบสี่ tactics. ประกอบเป็น lifecycle คร่าวๆ จากนอกเครือข่ายเข้ามาข้างใน แล้วไปจนถึง impact. ไม่ต้องท่องลำดับ. แค่จับสองครึ่งให้ได้. ครึ่งแรก เข้าไป อยู่ต่อ ขยับขั้น. ครึ่งหลัง ซ่อนตัว ขโมย เคลื่อนข้าง ส่งออก สร้างความเสียหาย. อ้อ version สิบเก้าแยก Defense Evasion เป็นสอง tactics ใหม่. Library จะอัปเดต mappings ตอนตัวจริงออก.
+  </aside>
+</section>
+
+<!-- 10. M2 — COVERAGE -->
+<section>
+  <h2>Library coverage ของ ATT&amp;CK</h2>
+  <ul>
+    <li>291 unique techniques ครอบคลุมทั้ง 14 tactics</li>
+    <li>Defense Evasion ลึกที่สุด (48), Persistence ตามมา (36)</li>
+    <li>Impact บางที่สุด (6) — เน้นผลลัพธ์ skills น้อย</li>
+    <li>Technique ที่ติดอันดับสูงสุด: T1059.001 PowerShell — 26 skills</li>
+    <li>มีไฟล์ ATT&amp;CK Navigator layer มาให้ตั้งแต่ v1.0.0</li>
+  </ul>
+  <aside class="notes">
+    นี่คือความกว้าง. สองร้อยเก้าสิบเอ็ด unique techniques. ครบทั้งสิบสี่ tactics. Defense Evasion มี skills ลึกที่สุด สมเหตุสมผลเพราะผู้โจมตีใช้แรงส่วนใหญ่ไปกับการซ่อน. PowerShell คือ technique ที่ถูก map มากที่สุดด้วยยี่สิบหก skills. Library มีไฟล์ Navigator layer ให้ด้วย. โยนลง Navigator dot M-I-T-R-E dot org แล้วจะเห็น coverage เป็น heatmap สีๆ.
+  </aside>
+</section>
+
+<!-- 11. M3 — INTRO -->
+<section>
+  <h2>โมดูล 3 — NIST CSF 2.0</h2>
+  <p class="quote">Skill นี้ใช้กับโปรแกรม cybersecurity ของเราตรงไหน?</p>
+  <ul>
+    <li>หกฟังก์ชันหลัก รูปร่างเป็น lifecycle</li>
+    <li>22 categories · 106 subcategories</li>
+    <li>เผยแพร่กุมภาพันธ์ 2024 — เพิ่ม Govern ขยายเกินแค่ critical infra</li>
+  </ul>
+  <aside class="notes">
+    Framework ที่สอง. N-I-S-T C-S-F two-point-zero. คนละคำถามเลย. ATT-and-CK ถามว่าผู้โจมตีทำอะไร. CSF ถามว่างานเกิดขึ้นที่ไหนในโปรแกรมของคุณ. หกฟังก์ชัน ยี่สิบสอง categories หนึ่งร้อยหก subcategories. Version สองเผยแพร่กุมภาพันธ์สองพันยี่สิบสี่. ความเปลี่ยนแปลงใหญ่คือเพิ่ม Govern เข้ามาด้านบน และทำให้ framework ใช้กับทุกองค์กร ไม่ใช่แค่ critical infrastructure.
+  </aside>
+</section>
+
+<!-- 12. M3 — FUNCTIONS -->
+<section>
+  <h2>หกฟังก์ชันหลัก</h2>
+  <table>
+    <tr><th>Code</th><th>Function</th><th>Library skills</th></tr>
+    <tr><td>GV</td><td>Govern</td><td>~54</td></tr>
+    <tr><td>ID</td><td>Identify</td><td>~115</td></tr>
+    <tr><td>PR</td><td>Protect</td><td>~160</td></tr>
+    <tr><td>DE / RS / RC</td><td>Detect / Respond / Recover</td><td>~102 / ~111 / ~29</td></tr>
+  </table>
+  <p class="muted">Recover บางที่สุดที่ ~29. Protect + Detect ลึกที่สุด.</p>
+  <aside class="notes">
+    หกฟังก์ชัน. Govern Identify Protect Detect Respond Recover. Library เน้นหนักที่ Protect และ Detect เพราะนั่นคือเวลาที่ analyst ทำงานจริงส่วนใหญ่. Recover บางที่สุดอย่างเห็นได้ชัด มีแค่ยี่สิบเก้า skills. Govern อยู่กลางๆ. รูปทรงตัวเลขนี้บอกอะไรจริงเกี่ยวกับสิ่งที่อุตสาหกรรม security ลงทุนจริง เทียบกับสิ่งที่อ้างว่าลงทุน.
+  </aside>
+</section>
+
+<!-- 13. M3 — MAPPING -->
+<section>
+  <h2>CSF ปรากฏใน skill อย่างไร</h2>
+<pre><code class="language-yaml">name: acquiring-disk-image-with-dd-and-dcfldd
+domain: cybersecurity
+subdomain: digital-forensics
+nist_csf:
+  - RS.AN-01   # Incident Analysis
+  - RS.AN-03
+  - DE.AE-02   # Adverse Event Analysis
+  - RS.MA-01   # Incident Management</code></pre>
+  <p class="muted">Frontmatter ประกาศว่า skill นี้รองรับ CSF subcategories ใดบ้าง.</p>
+  <aside class="notes">
+    นี่คือหน้าตามันในของจริง. Skill จริง ชื่อ acquiring disk image with d-d. Frontmatter มี field n-i-s-t underscore c-s-f. ประกาศไว้สี่ subcategories. สามจาก Respond หนึ่งจาก Detect. ทีนี้ auditor หรือ A-I agent ถามคำถามเดียวว่าโชว์ทุก skill ที่รองรับ R-S dot A-N library ตอบในไม่กี่มิลลิวินาที. นั่นคือ compliance mapping ที่ใช้งานได้จริง.
+  </aside>
+</section>
+
+<!-- 14. M4 — INTRO -->
+<section>
+  <h2>โมดูล 4 — MITRE ATLAS</h2>
+  <p class="quote">ATT&amp;CK เวอร์ชันสำหรับระบบ A-I และ machine learning</p>
+  <ul>
+    <li>Adversarial tactics เฉพาะของ M-L pipelines, models, agents</li>
+    <li>16 tactics · 84 techniques (v5.4)</li>
+    <li>เพิ่งเพิ่มหมวดเรื่อง agentic A-I — context poisoning, tool abuse, MCP compromise</li>
+  </ul>
+  <aside class="notes">
+    ทีนี้เปลี่ยนแนว. Framework ที่สี่ A-T-L-A-S. รสชาติเดียวกับ ATT-and-CK แต่เป้าหมายต่างกัน. เราพูดถึง machine learning pipelines weights ของ model A-P-I ของ inference autonomous agents. สิบหก tactics แปดสิบสี่ techniques. ปลายปีสองพันยี่สิบห้าเขาเพิ่งเพิ่มชุดใหม่เกี่ยวกับ agentic threats. Context poisoning การเรียกใช้ tool แบบมิชอบ M-C-P server ที่เป็นอันตราย. หมวดใหม่เอี่ยม ขยับเร็วมาก.
+  </aside>
+</section>
+
+<!-- 15. M4 — CAVEAT -->
+<section>
+  <h2>หมายเหตุความครอบคลุมของแหล่งข้อมูล</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>มั่นใจสูง</h3>
+      ATLAS มีอยู่จริง · library ประกาศ 81 skills ที่ map · `atlas_techniques` เป็น frontmatter field จริง · ระบุ technique IDs หลักๆ ได้
+    </div>
+    <div class="card">
+      <h3>เป็นข้อมูลชี้แนว ไม่ครบถ้วน</h3>
+      ตารางต่อ technique ยังไม่ได้เก็บ · แหล่งข้อมูลของเราขัดกันระหว่าง v5.4 กับ v5.5 · ยังไม่มี snapshot ของ `mappings/atlas/README`
+    </div>
+  </div>
+  <aside class="notes">
+    OK พูดตรง. Wiki ของเราสร้างจาก raw source captures. สำหรับ ATLAS เราได้แค่หนึ่งย่อหน้าใน README ของ library. แค่นั้น. ก็เลยอยากบอกตรงๆ ว่าอะไรแน่น อะไรบาง. Framework มีอยู่จริง library map ไปหามัน แปดสิบเอ็ด skills ประกาศ ATLAS techniques. นั่นแน่น. ตัวเลขต่อ technique กับนับ subcategory แม่นๆ ขอให้ถือเป็นข้อมูลชี้แนวไปก่อน รอแหล่งข้อมูลเพิ่ม.
+  </aside>
+</section>
+
+<!-- 16. M4 — TECHNIQUES -->
+<section>
+  <h2>ATLAS techniques หลักใน library</h2>
+  <ul>
+    <li>AML.T0051 — L-L-M Prompt Injection (Execution)</li>
+    <li>AML.T0054 — L-L-M Jailbreak (Privilege Escalation)</li>
+    <li>AML.T0070 — RAG Poisoning (Persistence)</li>
+    <li>AML.T0080 — A-I Agent Context Poisoning (Persistence)</li>
+    <li>AML.T0010 — A-I Supply Chain Compromise (Initial Access)</li>
+  </ul>
+  <p class="muted">Frontmatter field: <code>atlas_techniques</code></p>
+  <aside class="notes">
+    พวกนี้คือตัวที่จะเห็นบ่อยที่สุด. Prompt injection A-M-L-T-zero-zero-five-one. Jailbreak. RAG poisoning. Agent context poisoning. Supply chain compromise ของ M-L model. ทั้งหมดนี้ map ตรงกับการโจมตีจริงที่เกิดขึ้นกับ production system อยู่ตอนนี้. ถ้าคุณกำลัง ship product ที่ขับเคลื่อนด้วย A-I threat model ของคุณต้องมี taxonomy นี้. ATT-and-CK เพียงอย่างเดียวคุมไม่อยู่.
+  </aside>
+</section>
+
+<!-- 17. M5 — INTRO -->
+<section>
+  <h2>โมดูล 5 — MITRE D3FEND</h2>
+  <p class="quote">Defensive countermeasures — กลับด้านของ ATT&amp;CK</p>
+  <ul>
+    <li>Knowledge graph ของการป้องกัน ทุนสนับสนุนจาก NSA</li>
+    <li>267 defensive techniques, 7 tactical categories</li>
+    <li>Mapping สองทางกับ ATT&amp;CK techniques</li>
+  </ul>
+  <aside class="notes">
+    Framework ที่ห้า D-3-FEND. ทุนจาก N-S-A. ถ้า ATT-and-CK คือสารานุกรมของท่าโจมตี D-3-FEND คือสารานุกรมของท่าป้องกัน. สองร้อยหกสิบเจ็ด techniques. เจ็ดหมวด Model Harden Detect Isolate Deceive Evict Restore. ของเด็ดคือลิงก์สองทาง. ทุก defensive countermeasure ชี้ไปที่ ATT-and-CK technique ฝั่งโจมตีที่มันต้านได้. จับคู่กันแล้วได้ gap analysis ฟรี.
+  </aside>
+</section>
+
+<!-- 18. M5 — CAVEAT -->
+<section>
+  <h2>หมายเหตุความครอบคลุมของแหล่งข้อมูล</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>มั่นใจสูง</h3>
+      D3FEND มีอยู่จริง · `d3fend_techniques` เป็น frontmatter field จริง · sample skills ประกาศไว้ · derive จาก ATT&amp;CK mappings
+    </div>
+    <div class="card">
+      <h3>เป็นข้อมูลชี้แนว ไม่ครบถ้วน</h3>
+      Library map แค่ ~11 skills — เล็กที่สุดในห้าตัว · field รับทั้ง IDs และชื่อแบบ friendly · ตารางต่อ technique ยังไม่ได้เก็บ
+    </div>
+  </div>
+  <aside class="notes">
+    พูดตรงรอบเดียวกัน. D-3-FEND แน่นตรงไหน. Framework มีอยู่จริง. Frontmatter field เป็นของจริง เห็นได้ใน skill อย่าง analyzing threat actor T-T-Ps. Library พึ่ง ATT-and-CK เพื่อ derive D-3-FEND tags อัตโนมัติ. บางตรงไหน. Library map แค่ประมาณสิบเอ็ด skills แบบ explicit. นั่นคือ footprint เล็กที่สุดในห้า frameworks. ถ้าคุณ ship defensive skills นี่คือช่องว่างที่ช่วยเติมได้.
+  </aside>
+</section>
+
+<!-- 19. M5 — EXAMPLE -->
+<section>
+  <h2>Defends-against ในการใช้จริง</h2>
+<pre><code class="language-yaml">name: analyzing-threat-actor-ttps-with-mitre-attack
+d3fend_techniques:
+  - Executable Denylisting
+  - Execution Isolation
+  - File Metadata Consistency Validation
+  - Content Format Conversion
+  - File Content Analysis</code></pre>
+  <p class="muted">ตรงนี้ใช้ชื่อแบบ friendly. Skills อื่นใช้ D3- IDs. ใช้ได้ทั้งคู่.</p>
+  <aside class="notes">
+    Skill จริง frontmatter จริง. ห้า defensive countermeasures. สังเกตว่าเขียนเป็นชื่อแบบ friendly ไม่ใช่ I-D ที่ขึ้นต้น D-3. Skills บางตัวใช้ I-D บางตัวใช้ชื่อ. Field รับทั้งสองแบบ. นั่นเป็นลักษณะของ standard ที่จะเจอ. ตอนเขียน skill ของตัวเอง เลือกแบบเดียวแล้วใช้ให้สม่ำเสมอ. ชื่อ friendly อ่านง่ายกว่า. I-D ใช้ query ได้ดีกว่า. แล้วแต่คุณ.
+  </aside>
+</section>
+
+<!-- 20. M6 — INTRO -->
+<section>
+  <h2>โมดูล 6 — NIST AI RMF</h2>
+  <p class="quote">Govern. Map. Measure. Manage.</p>
+  <ul>
+    <li>สี่ฟังก์ชันหลักสำหรับการพัฒนา A-I ที่น่าเชื่อถือ</li>
+    <li>72 subcategories รวม · 12 GenAI risk categories (AI 600-1, กรกฎาคม 2024)</li>
+    <li>Colorado A-I Act ให้ legal safe harbor สำหรับการ comply — กุมภาพันธ์ 2026</li>
+  </ul>
+  <aside class="notes">
+    Framework สุดท้าย. N-I-S-T A-I R-M-F. รูปร่างต่างจากตัวอื่น. สี่ฟังก์ชัน Govern Map Measure Manage. มันคือ framework บริหาร risk ไม่ใช่ catalog ของ threat. ATLAS ถามว่าอะไรโจมตี model ของคุณได้บ้าง A-I R-M-F ถามว่าอะไรอาจผิดพลาดกับ model ของคุณและจะบริหารยังไง. และนี่คือเด็ด. Colorado A-I Act ผลบังคับใช้กุมภาพันธ์สองพันยี่สิบหก ให้ legal safe harbor ถ้า comply ตามนี้. Compliance มีฟันแล้ว.
+  </aside>
+</section>
+
+<!-- 21. M6 — CAVEAT -->
+<section>
+  <h2>หมายเหตุความครอบคลุมของแหล่งข้อมูล</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>มั่นใจสูง</h3>
+      Framework มีอยู่จริง · 4 ฟังก์ชันชื่อถูกต้อง · library map 85 skills · `nist_ai_rmf` field เป็นของจริง
+    </div>
+    <div class="card">
+      <h3>เป็นข้อมูลชี้แนว ไม่ครบถ้วน</h3>
+      ลิสต์ 72 subcategories ไม่ได้แจกแจงในแหล่งข้อมูลของเรา · 12 GenAI risk categories ไม่ได้แจกแจง · GenAI Profile กับ ATLAS ทับซ้อนกันอย่างไรยังไม่ชัด
+    </div>
+  </div>
+  <aside class="notes">
+    พูดตรงรอบที่สาม. A-I R-M-F. เรารู้ว่าสี่ฟังก์ชันถูก. เรารู้ว่าแปดสิบห้า skills ใน library ประกาศ field นี้. นั่นแน่น. บางตรงไหน เราไม่มีลิสต์ subcategories ครบในแหล่ง raw ที่ไหนเลย. สิบสอง GenAI risk categories ก็ไม่ได้แจกแจง. ขอให้ถือว่าข้อความระดับสูงแน่น แต่รายละเอียด subcategory ระดับลึกเป็นข้อมูลชี้แนว. คำเตือนเดียวกับที่เราใส่ในหน้าคอร์ส.
+  </aside>
+</section>
+
+<!-- 22. M6 — GOVERNANCE -->
+<section>
+  <h2>ทำไม governance อยู่ข้าง security</h2>
+  <ul>
+    <li>Cyber risk และ A-I risk ทับซ้อนกัน — prompt injection เป็นทั้งคู่</li>
+    <li>Boards และ regulators อยากได้ framework เรื่องเดียว ไม่ใช่ห้าเรื่อง</li>
+    <li>A-I R-M-F ให้ภาษา governance · ATT&amp;CK + ATLAS ให้ภาษา threat</li>
+    <li>Skills ที่ tag ทั้งคู่ — เอกสารชุดเดียวผ่าน audit ได้สองด้าน</li>
+  </ul>
+  <aside class="notes">
+    ทำไม library เกี่ยวกับ security ต้องสนใจ A-I governance. เพราะเส้นแบ่งมันพร่ามัว. Prompt injection เป็นทั้ง A-T-L-A-S adversary technique และ NIST A-I R-M-F managed risk. Board ของคุณไม่อยากได้รายงานห้าฉบับ. Auditor ก็ไม่อยาก. Skills ที่ถือทั้งสอง tags ก็เลยให้คุณเล่าเรื่องเดียวให้ security committee และเล่าอีกแบบให้ A-I governance committee — source of truth เดียวกัน.
+  </aside>
+</section>
+
+<!-- 23. M7 — INTRO -->
+<section>
+  <h2>โมดูล 7 — cross-mapping</h2>
+  <p class="big">หนึ่ง skill ห้า frameworks ห้า compliance checkboxes จาก playbook เดียว</p>
+  <ul>
+    <li>Value proposition หลักของ library</li>
+    <li>Encode อยู่ใน skill frontmatter โดยตรง</li>
+    <li>Coverage ตามความเกี่ยวข้อง ไม่ใช่ scoreboard</li>
+  </ul>
+  <aside class="notes">
+    นี่คือจุดที่ทุกอย่างมาบรรจบ. Cross-mapping คือ headline value ของ library นี้. เขียน playbook ครั้งเดียว frameworks ตามมาฟรี. Skill เดียวตอบคำถาม ATT-and-CK ตอบคำถาม C-S-F ตอบคำถาม ATLAS ตอบคำถาม D-3-FEND และตอบคำถาม A-I R-M-F จากเอกสารเดียวกัน. นั่นคือเหตุผลที่มีคนยอมเสียเวลาสร้างมันขึ้นมา.
+  </aside>
+</section>
+
+<!-- 24. M7 — HEADLINE -->
+<section>
+  <h2>ตัวอย่างต้นแบบ</h2>
+  <p class="muted"><code>analyzing-network-traffic-of-malware</code></p>
+  <table>
+    <tr><th>Framework</th><th>Mapping</th></tr>
+    <tr><td>MITRE ATT&amp;CK</td><td>T1071 — Application Layer Protocol</td></tr>
+    <tr><td>NIST CSF 2.0</td><td>DE.CM — Continuous Monitoring</td></tr>
+    <tr><td>MITRE ATLAS / D3FEND</td><td>AML.T0047 / D3-NTA</td></tr>
+    <tr><td>NIST AI RMF</td><td>MEASURE-2.6</td></tr>
+  </table>
+  <aside class="notes">
+    นี่คือตัวอย่างที่ README ของ library ใช้เป็นหลัก. Skill เดียว analyzing network traffic of malware. อ่านผ่าน ATT-and-CK เป็น technique T-one-zero-seven-one. ผ่าน C-S-F เป็น continuous monitoring. ผ่าน ATLAS เป็น A-M-L technique zero-zero-four-seven. ผ่าน D-3-FEND เป็น network traffic analysis. และผ่าน A-I R-M-F เป็น measure two-point-six. Skill เดียวกัน ห้ามุม. จดภาพนี้ไว้ในหัว นั่นคือ pattern.
+  </aside>
+</section>
+
+<!-- 25. M7 — REALITY -->
+<section>
+  <h2>ความจริง — skills ส่วนใหญ่ไม่ได้ครบ 5</h2>
+  <table>
+    <tr><th>Skill</th><th>Frameworks ที่ประกาศ</th></tr>
+    <tr><td>acquire-disk-image</td><td>NIST CSF อย่างเดียว</td></tr>
+    <tr><td>threat-actor-ttps</td><td>NIST CSF + D3FEND</td></tr>
+    <tr><td>cloud-siem-with-sentinel</td><td>CSF + ATLAS + AI RMF</td></tr>
+    <tr><td>analyzing-network-traffic</td><td>ครบ 5 (ตัวต้นแบบ)</td></tr>
+  </table>
+  <p class="muted">Coverage ตามความเกี่ยวข้อง. Disk imaging ไม่ต้องการ ATLAS.</p>
+  <aside class="notes">
+    เดี๋ยวนะ. ตัวต้นแบบโชว์ห้าจากห้า. Skills ส่วนใหญ่ไม่ใช่. ดู disk imaging — forensics ล้วน ไม่มี A-I ไม่มี defensive countermeasure ที่จะประกาศ. เลยมีแต่ C-S-F. Threat actor T-T-Ps เพิ่ม D-3-FEND. Cloud S-I-E-M ดึง ATLAS และ A-I R-M-F เข้ามาด้วย. Coverage ไม่ใช่ scoreboard. มันสะท้อนว่า skill เกี่ยวข้องกับอะไรจริงๆ. อย่ายัด field เพื่อให้ครบ.
+  </aside>
+</section>
+
+<!-- 26. M8 — INTRO -->
+<section>
+  <h2>โมดูล 8 — เดินดู skill จริง</h2>
+  <p class="big"><code>acquiring-disk-image-with-dd-and-dcfldd</code></p>
+  <ul>
+    <li>Domain: digital-forensics</li>
+    <li>Author: mahipal · Apache-2.0 · v1.0</li>
+    <li>Skill ที่ไม่หวือหวา แต่ทุกทีม I-R ต้องมีก่อนเป็นอันดับแรก</li>
+  </ul>
+  <aside class="notes">
+    ถึงเวลาเปิดดู skill จริง. เราใช้ skill disk imaging d-d และ d-c-f-l-d-d. เลือกแบบไม่หวือหวาเป็นเจตนา. ไม่ได้เลือก skill หรูเพื่อเรียนโครงสร้าง แต่เลือกอันที่โครงสร้างชัด. ตัวนี้อยู่มานาน. Forensics one-oh-one. ถ้าอ่าน skill นี้ออก คุณอ่านอีกเจ็ดร้อยห้าสิบสามตัวที่เหลือออกเหมือนกัน.
+  </aside>
+</section>
+
+<!-- 27. M8 — FRONTMATTER -->
+<section>
+  <h2>Frontmatter</h2>
+<pre><code class="language-yaml">name: acquiring-disk-image-with-dd-and-dcfldd
+description: Forensically sound bit-for-bit images
+domain: cybersecurity
+subdomain: digital-forensics
+version: "1.0"
+author: mahipal
+license: Apache-2.0
+tags: [forensics, disk-imaging, dd, dcfldd, hash-verification]
+nist_csf: [RS.AN-01, RS.AN-03, DE.AE-02, RS.MA-01]</code></pre>
+  <aside class="notes">
+    Frontmatter ไล่จากบนลงล่าง. ชื่อแบบ kebab case. Description ที่หนาแน่นคีย์เวิร์ด เพราะ agent ค้นจากตรงนี้. Domain และ subdomain ลดขอบเขต. Tags เสริม. แล้ว field ของ framework — n-i-s-t underscore c-s-f สี่ subcategories. สังเกตว่าไม่มี ATT-and-CK ไม่มี ATLAS ไม่มี D-3-FEND ไม่มี A-I R-M-F. Skill นี้มีแค่ C-S-F และนั่นถูกต้อง. ความซื่อตรงสำคัญกว่าความครบ.
+  </aside>
+</section>
+
+<!-- 28. M8 — WHEN -->
+<section>
+  <h2>ใช้เมื่อไหร่</h2>
+  <ul>
+    <li>ต้องการ forensic copy ของไดรฟ์ต้องสงสัย</li>
+    <li>I-R กำลังเก็บรักษา volatile evidence</li>
+    <li>คดีความต้องการ bit-for-bit ที่ verify แล้ว</li>
+    <li>ก่อนการวิเคราะห์ที่อาจทำลายข้อมูล</li>
+    <li>ทำ image ของไดรฟ์ทางกายภาพ U-S-B หรือ memory card</li>
+  </ul>
+  <p class="muted">Trigger conditions เขียนให้ agent match กับ prompt.</p>
+  <aside class="notes">
+    Skill ทุกตัวมีหัวข้อ When to Use. นี่คือสิ่งที่ agent ใช้ match กับ prompt ของผู้ใช้. Forensic copy incident response chain of custody ทางคดี ก่อนการวิเคราะห์ที่อาจทำลายข้อมูล การทำ image ของ removable media. Trigger ห้าข้อชัดเจน. ถ้า prompt ของผู้ใช้คล้ายข้อใดข้อหนึ่ง skill กลายเป็นตัวเลือก. เป็นประตูระหว่างเจตนากับการลงมือทำ.
+  </aside>
+</section>
+
+<!-- 29. M8 — WORKFLOW -->
+<section>
+  <h2>Workflow — หกขั้นตอน</h2>
+<pre><code class="language-bash"># 1. Identify the source
+lsblk; fdisk -l /dev/sdb
+# 2. Write-protect
+blockdev --setro /dev/sdb
+# 3. Document source
+hdparm -I /dev/sdb; smartctl -a /dev/sdb
+# 4. Acquire with hash
+dcfldd if=/dev/sdb hash=sha256 of=case.dd
+# 5. Verify
+sha256sum case.dd
+# 6. Package case folder</code></pre>
+  <aside class="notes">
+    หกขั้นตอน. ระบุอุปกรณ์. ตั้งให้อ่านอย่างเดียว. บันทึกข้อมูลฮาร์ดแวร์. ทำ image พร้อม hashing ในตัว. Verify hash. แพ็คเคสแฟ้ม. ทุกขั้นมีคำสั่งจริงที่ agent execute ได้. ไม่มีนามธรรมเลื่อนลอย. นี่คือสิ่งที่ทำให้ library ต่างจากตำราเรียน — workflow ออกแบบมาเพื่อรัน ไม่ใช่อ่าน.
+  </aside>
+</section>
+
+<!-- 30. M9 — INTRO -->
+<section>
+  <h2>โมดูล 9 — เขียน skill ของตัวเอง</h2>
+  <p class="big">Skill คือ folder. รูปร่างคาดเดาได้. Ship ได้ในบ่ายวันเดียว.</p>
+  <ul>
+    <li>หนึ่ง <code>SKILL.md</code> มี frontmatter + body</li>
+    <li>เลือกได้ <code>references/</code>, <code>scripts/</code>, <code>assets/</code></li>
+    <li>หัวข้อใน body: When to Use · Prerequisites · Workflow · Verification</li>
+  </ul>
+  <aside class="notes">
+    ตาคุณบ้าง. Skill คือ folder เฉยๆ. มีไฟล์ S-K-I-L-L dot M-D ที่มี frontmatter และ body. มี references folder เลือกใช้สำหรับ context เชิงลึก scripts folder สำหรับ helper ที่รันได้ assets folder สำหรับ template. แค่นั้น. Body มีสี่หัวข้อบังคับ When to Use Prerequisites Workflow Verification. ทำตาม contract แล้ว skill ใช้ได้กับทุก agent ที่อ่าน standard นี้.
+  </aside>
+</section>
+
+<!-- 31. M9 — STRUCTURE -->
+<section>
+  <h2>โครงสร้างบนดิสก์</h2>
+<pre><code class="language-text">my-skill/
+├── SKILL.md              ← required
+├── references/
+│   ├── standards.md      ← optional, deep context
+│   └── workflows.md
+├── scripts/
+│   └── process.py        ← optional helpers
+└── assets/
+    └── template.md       ← optional outputs</code></pre>
+  <aside class="notes">
+    นี่คือ layout. S-K-I-L-L dot M-D ที่ root โฟลเดอร์ตั้งชื่อแบบ kebab-case. References folder สำหรับ standards และ workflow context ที่ agent อาจโหลดตอนต้องใช้. Scripts สำหรับ helper ที่รันได้ Python bash อะไรก็ได้. Assets สำหรับ template ของ output. ทุกอย่างยกเว้น S-K-I-L-L dot M-D เป็น optional. เริ่มจากน้อยๆ. ขยายเมื่อ skill สมควรได้.
+  </aside>
+</section>
+
+<!-- 32. M9 — CHECKLIST -->
+<section>
+  <h2>Checklist สำหรับผู้เขียน</h2>
+  <ol>
+    <li>เลือก workflow ที่คุณเคยทำจริง</li>
+    <li>เขียน trigger conditions ห้าข้อสำหรับ When to Use</li>
+    <li>Map กับ framework อย่างน้อย 1 — เริ่มที่ NIST CSF</li>
+    <li>Workflow เป็นคำสั่ง ไม่ใช่ prose</li>
+    <li>มี verification step ที่ agent รันได้</li>
+    <li>ส่ง P-R — review ปกติภายใน 48 ชั่วโมง</li>
+  </ol>
+  <aside class="notes">
+    หกข้อก่อน ship. ข้อหนึ่ง เลือก workflow ที่คุณเคยรันจริง. อย่าเขียนเรื่องแต่ง. ข้อสอง ลิสต์ trigger จริงห้าข้อ. ข้อสาม map อย่างน้อยหนึ่ง framework — เริ่มที่ C-S-F เพราะวางตำแหน่งง่ายสุด. ข้อสี่ เขียน workflow เป็นคำสั่ง ไม่ใช่ย่อหน้า. ข้อห้า ใส่ verification step. ข้อหก ส่ง pull request. Upstream ปกติ review ภายในสี่สิบแปดชั่วโมง.
+  </aside>
+</section>
+
+<!-- 33. M10 — INTRO -->
+<section>
+  <h2>โมดูล 10 — capstone</h2>
+  <p class="big">Ship security skill ที่คุณเขียนเอง map ครบทั้ง 5 frameworks</p>
+  <ul>
+    <li>เลือกอะไรที่คุณจะใช้จริงในงาน</li>
+    <li>Cross-mapping คือสิ่งที่แยก skill จาก script</li>
+    <li>ใช้เวลาตั้งใจสองถึงสาม session</li>
+  </ul>
+  <aside class="notes">
+    Capstone. Skill เดียว เรื่องของคุณ ประกาศ frameworks ครบทั้งห้า. Mapping คือหัวใจทั้งหมด. Workflow ที่ไม่มี framework tags คือ script. เพิ่ม cross-mapping เข้าไปแล้วมันกลายเป็นหลักฐาน — สำหรับ compliance สำหรับ purple teaming สำหรับ threat-informed defense. เลือกหัวข้อที่คุณใช้จริง. ตั้งใจสองถึงสาม session แล้วคุณจะมีของจริงไปใส่เรซูเม่.
+  </aside>
+</section>
+
+<!-- 34. M10 — DELIVERABLES -->
+<section>
+  <h2>5 deliverables</h2>
+  <ol>
+    <li><code>SKILL.md</code> มี frontmatter + body ครบ</li>
+    <li>Reference file อย่างน้อยหนึ่งไฟล์ใน <code>references/</code></li>
+    <li>Script ใน <code>scripts/</code> ถ้าคุ้มค่าที่จะมี</li>
+    <li>Framework fields ครบทั้ง 5 ที่เกี่ยวข้อง</li>
+    <li>Test prompt — โชว์ agent โหลดและรัน skill</li>
+  </ol>
+  <aside class="notes">
+    ห้าอย่างที่ต้องส่ง. ตัว S-K-I-L-L dot M-D สมบูรณ์. Reference file อย่างน้อยหนึ่ง. Script ถ้า skill ของคุณสมควรมี. Framework fields ทั้งห้าที่เกี่ยวข้อง — ถ้าตัวไหนไม่เข้าจริงๆ เขียน n-slash-a พร้อม comment. และ test prompt ที่โชว์ว่า agent หยิบ skill ขึ้นมารัน. อันสุดท้ายนี่คือหลักฐานว่ามันทำงาน.
+  </aside>
+</section>
+
+<!-- 35. M10 — PACING -->
+<section>
+  <h2>Pacing</h2>
+  <table>
+    <tr><th>Sprint</th><th>Modules</th><th>Sessions</th></tr>
+    <tr><td>Foundation</td><td>1</td><td>1</td></tr>
+    <tr><td>Frameworks tour</td><td>2–6</td><td>5</td></tr>
+    <tr><td>Composition + walk</td><td>7, 8</td><td>2–3</td></tr>
+    <tr><td>Build + Capstone</td><td>9, 10</td><td>4–5</td></tr>
+  </table>
+  <p class="muted">12–14 sessions · ~12–18 ชั่วโมงผู้เรียน รวม</p>
+  <aside class="notes">
+    Pacing สำหรับผู้เรียน part-time หนึ่งถึงสองชั่วโมงต่อ session. Foundation นั่งครั้งเดียว. Frameworks tour ห้า session. Composition กับการเดิน skill จริง อีกสองหรือสาม. Build สอง. Capstone สองหรือสาม. รวมสิบสองถึงสิบสี่ session ราวสิบสองถึงสิบแปดชั่วโมงของเวลาผู้เรียน. อย่ารีบยัด. Frameworks ต้องใช้เวลาซึม.
+  </aside>
+</section>
+
+<!-- 36. M10 — SHIP CHECKLIST -->
+<section>
+  <h2>Ship checklist</h2>
+  <ul>
+    <li>Frontmatter validate ตาม standard</li>
+    <li>Workflow รันจบบนเครื่องสะอาด</li>
+    <li>Verification step verify ของจริง</li>
+    <li>Framework mappings ทุกตัวมีเหตุผลกำกับ</li>
+    <li>Test ด้วย A-I agent อย่างน้อยหนึ่งตัว</li>
+  </ul>
+  <aside class="notes">
+    รอบสุดท้ายก่อน ship. Frontmatter ต้อง validate ผ่าน. Workflow ต้องรันได้บนเครื่องสะอาด ไม่ใช่แค่บนเครื่องคุณกับ alias กับ shell history ของคุณ. Verification ต้อง verify ของจริง ไม่ใช่ปริ้นข้อความสุขสันต์. ทุก framework mapping ต้องมีเหตุผลหนึ่งบรรทัด. แล้วทดสอบโหลดเข้า Claude Code หรือ Cursor หรืออะไรที่คุณใช้ ดู skill ตื่นกับ prompt จริง.
+  </aside>
+</section>
+
+<!-- 37. CLOSING -->
+<section>
+  <h2>ขั้นต่อไป</h2>
+  <ul>
+    <li>Wiki — 15 หน้า ground truth ของทุก claim</li>
+    <li>Course — เวอร์ชัน self-paced เต็ม พร้อม labs</li>
+    <li>Library — clone อ่าน contribute</li>
+    <li>Frameworks — อ่านต้นฉบับ ไม่ใช่แค่สรุปของเรา</li>
+    <li>เขียนของตัวเอง — ตรงนั้นแหละจำได้</li>
+  </ul>
+  <aside class="notes">
+    จะไปต่อที่ไหน. Wiki คือ source of truth สิบห้าหน้า ทุก claim มีแหล่งอ้างอิง. คอร์ส self-paced มี labs ที่เราข้ามวันนี้. Library คือสนามเด็กเล่น clone อ่าน skills ยื่น issue. และไปอ่านเอกสาร framework ต้นฉบับ. ATT-and-CK dot M-I-T-R-E dot org. C-S-F two-point-zero P-D-F. A-T-L-A-S dot M-I-T-R-E dot org. สไลด์เราสรุป ต้นฉบับคือมาตรฐาน. ทีนี้ไปสร้างกัน.
+  </aside>
+</section>
+
+<!-- 38. Q&A -->
 <section class="center">
-  <h1>มีคำถามไหม?</h1>
-  <p class="muted">Cybersec Skills 101 ภาษาไทย · สไลด์</p>
+  <h1>คำถาม?</h1>
+  <p class="muted">Cybersec Skills 101 · v1 · สไลด์สำหรับสอนแบบ instructor-led</p>
+  <p><span class="pill">TH</span><span class="pill">also in English</span></p>
+  <aside class="notes">
+    OK นั่นคือทั้ง deck. เปิดเวที. อะไรที่ยังไม่ลงล็อก — frameworks cross-mapping โครงสร้างของ skill capstone — ถามเลยครับ. ไม่มีคำถามไหนเล็กเกินไป. และถ้าคำถามไหนลึกกว่าสไลด์ หน้า wiki น่าจะมีคำตอบอยู่แล้ว. มาฟังกันว่าคุณมีอะไร.
+  </aside>
 </section>
 
 </div></div>

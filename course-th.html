@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cybersec Skills 101 ภาษาไทย — หลักสูตรอ่านเอง (TH)</title>
+<title>Cybersec Skills 101 — คอร์สเรียนด้วยตนเอง (TH)</title>
 <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
 <script>
@@ -17,7 +17,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root, [data-theme="dark"] {
     --bg: #0f1116; --panel: #181b22; --panel-2: #1f242d;
@@ -37,7 +37,7 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: "Noto Sans Thai","Inter",system-ui,sans-serif;
+  body { font-family: "Noto Sans Thai","Inter","Segoe UI",system-ui,sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.7;
     transition: background-color .25s ease, color .25s ease; }
   a { color: var(--accent); text-decoration: none; }
@@ -46,9 +46,9 @@
     background: rgba(217,119,87,0.12); padding: 1px 6px; border-radius: 4px; }
   pre { background: var(--code-bg); border: 1px solid var(--border);
     border-left: 3px solid var(--accent); padding: 16px 18px;
-    border-radius: 8px; overflow-x: auto; font-size: 0.85em;
-    line-height: 1.55; font-family: "JetBrains Mono",monospace; }
-  pre code { background: none; padding: 0; font-size: inherit; color: var(--code-text); font-family: inherit; }
+    border-radius: 8px; overflow-x: auto; font-size: 0.85em; line-height: 1.55; }
+  pre code { background: none; padding: 0; font-size: inherit; color: var(--code-text); }
+  .term-en { color: var(--muted); font-style: italic; font-size: 0.95em; }
 
   .layout { display: grid; grid-template-columns: 280px 1fr; max-width: 1280px; margin: 0 auto; }
   aside.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
@@ -59,7 +59,7 @@
   aside.toc h2 { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 16px 0 8px; }
   aside.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
   aside.toc ol li { counter-increment: step; }
-  aside.toc ol li a { display: block; color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 0.92em; line-height: 1.5; }
+  aside.toc ol li a { display: block; color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 0.92em; line-height: 1.4; }
   aside.toc ol li a::before { content: counter(step) ". "; color: var(--muted); }
   aside.toc ol li a:hover { background: var(--panel); text-decoration: none; }
   aside.toc .meta { font-size: 0.78em; color: var(--muted); margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
@@ -67,7 +67,9 @@
     border-top: 1px solid var(--border); font-size: 0.78em; color: var(--muted); }
   .theme-toggle { background: var(--soft-1); border: 1px solid var(--border); color: var(--muted);
     width: 30px; height: 30px; border-radius: 7px;
-    display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+    display: inline-grid; place-items: center; cursor: pointer; padding: 0;
+    transition: background-color .15s, color .15s; }
+  .theme-toggle:hover { background: var(--soft-2); color: var(--text); }
   .theme-toggle svg { width: 14px; height: 14px; }
   .theme-toggle .icon-moon { display: none; }
   [data-theme="light"] .theme-toggle .icon-sun { display: none; }
@@ -78,23 +80,27 @@
   main header.page-head .pill { display: inline-block; padding: 4px 12px; border-radius: 999px;
     background: rgba(217,119,87,0.15); color: var(--accent);
     font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
-  main header.page-head h1 { font-size: 2.2rem; font-weight: 700; margin: 0; line-height: 1.3; }
-  main header.page-head .lede { color: var(--muted); margin: 14px 0 0; }
+  main header.page-head h1 { font-size: 2.4rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  main header.page-head .lede { color: var(--muted); margin: 14px 0 0; font-size: 1.05em; }
   main header.page-head .quick-links { margin-top: 18px; font-size: 0.92em; }
   main header.page-head .quick-links a { margin-right: 16px; }
 
   section.module { margin: 56px 0; padding-top: 12px; scroll-margin-top: 16px; }
-  section.module .num { color: var(--muted); font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; }
-  section.module h2 { font-size: 1.55rem; margin: 6px 0 14px; font-weight: 700; line-height: 1.35; }
-  section.module .summary { color: var(--muted); margin: 0 0 22px; padding-left: 14px; border-left: 2px solid var(--accent); }
+  section.module .num { color: var(--muted); font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; }
+  section.module h2 { font-size: 1.7rem; margin: 6px 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+  section.module .summary { color: var(--muted); font-size: 1.02em; margin: 0 0 22px;
+    padding-left: 14px; border-left: 2px solid var(--accent); }
 
   .callout { background: rgba(93,138,168,0.08); border: 1px solid var(--border);
     border-left: 3px solid var(--accent-2); border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
   .callout.takeaway { border-left-color: var(--accent); background: rgba(217,119,87,0.06); }
   .callout.lab { border-left-color: var(--accent-3); background: rgba(109,186,136,0.06); }
-  .callout h4 { margin: 0 0 8px; font-size: 0.92em; text-transform: uppercase; letter-spacing: 0.08em; }
+  .callout h4 { margin: 0 0 8px; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.08em; }
   .callout.takeaway h4 { color: var(--accent); }
   .callout.lab h4 { color: var(--accent-3); }
+
+  .footer-nav { display: flex; justify-content: space-between; margin-top: 64px;
+    padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.9em; }
 
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; }
     aside.toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 20px 24px; }
@@ -106,19 +112,26 @@
 
 <aside class="toc">
   <div class="brand">Cybersec Skills 101</div>
-  <a class="home-link" href="index.html">← กลับหน้า Portal</a>
-  <h2>บทเรียน</h2>
+  <a class="home-link" href="index.html">← กลับไปหน้าหลัก</a>
+  <h2>โมดูล</h2>
   <ol>
-    <li><a href="#m1">เริ่มต้น &amp; สิ่งที่จะได้เรียนรู้</a></li>
-    <li><a href="#m2">หัวข้อ Module 02</a></li>
-    <li><a href="#m3">หัวข้อ Module 03</a></li>
+    <li><a href="#m1">cybersecurity skill library คืออะไร?</a></li>
+    <li><a href="#m2">MITRE ATT&amp;CK</a></li>
+    <li><a href="#m3">NIST CSF 2.0</a></li>
+    <li><a href="#m4">MITRE ATLAS</a></li>
+    <li><a href="#m5">MITRE D3FEND</a></li>
+    <li><a href="#m6">NIST AI RMF</a></li>
+    <li><a href="#m7">การ map ข้าม framework ในทางปฏิบัติ</a></li>
+    <li><a href="#m8">เดินทะลุ skill จริงหนึ่งตัว</a></li>
+    <li><a href="#m9">สร้าง security skill ของตัวเอง</a></li>
+    <li><a href="#m10">Capstone — ส่งมอบ 1 skill ที่ map ครบทั้ง 5 framework</a></li>
   </ol>
   <div class="meta">
-    สไลด์: <a href="slides/training-en.html">EN</a> · <a href="slides/training-th.html">TH</a><br>
-    Wiki: <a href="wiki-index.md">เปิดดู</a>
+    Slide deck: <a href="slides/training-en.html">EN</a> · <a href="slides/training-th.html">TH</a><br>
+    Wiki: <a href="wiki-index.md">browse</a>
   </div>
   <div class="theme-row">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark/light theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/>
         <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
@@ -135,43 +148,737 @@
 
 <main>
 <header class="page-head">
-  <span class="pill">หลักสูตรอ่านเอง · ภาษาไทย</span>
-  <h1>Cybersec Skills 101 ภาษาไทย</h1>
+  <span class="pill">คอร์สเรียนด้วยตนเอง · ภาษาไทย</span>
+  <h1>Cybersec Skills 101</h1>
   <p class="lede">เข้าใจ 5 framework เบื้องหลัง 754 cybersecurity skill สำหรับ AI agent</p>
   <div class="quick-links">
     <a href="#m1">เริ่มอ่าน →</a>
     <a href="slides/training-th.html">สไลด์</a>
-    <a href="course-en.html">English version</a>
+    <a href="course-en.html">English</a>
   </div>
 </header>
 
-<!-- ตัวอย่าง modules — แทนที่ด้วยเนื้อหาจริง 12 modules -->
-
 <section id="m1" class="module">
   <div class="num">โมดูล 01</div>
-  <h2>เริ่มต้น &amp; สิ่งที่จะได้เรียนรู้</h2>
-  <p class="summary">ปฐมบทสั้นๆ — ทำไมหัวข้อนี้สำคัญ และผู้เรียนจะได้อะไร</p>
-  <p>แทนที่ด้วยย่อหน้าแนะนำ domain ของคุณ อ้างอิง wiki ของคุณที่ <code>wiki/concept:your-domain.md</code> เป็น source of truth</p>
+  <h2>cybersecurity skill library คืออะไร?</h2>
+  <p class="summary">ฐานความรู้ขนาด 754 skill · 26 domain · 5 framework ที่เปลี่ยน AI agent ที่รองรับ <code>agentskills.io</code> ให้กลายเป็น senior security analyst</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ก่อนจะทัวร์ทั้ง 5 framework คุณต้องเข้าใจภูมิทัศน์ก่อน — library นี้คืออะไร ต่างจาก tool catalog หรือ wiki ทั่วไปอย่างไร และทำไม "skill" (ไม่ใช่ <code>prompt</code> ไม่ใช่ <code>tool</code>) ถึงเป็นหน่วยที่เหมาะกับการบรรจุความเชี่ยวชาญสำหรับ AI agent ที่ทำงานสืบสวนเรื่อง security เมื่อจบโมดูลนี้ คุณควรอธิบาย library นี้ได้ในหนึ่งประโยค และอธิบาย <span class="term-en">AI knowledge gap</span> ที่มันเข้ามาเติมได้</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> ใช้ shell + git ได้คล่อง; เคยใช้ AI agent (Claude Code / Copilot / Cursor / Gemini CLI) อย่างน้อยหนึ่งครั้ง ไม่ต้องมีพื้น security ลึก</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills">Anthropic-Cybersecurity-Skills</a> เป็น cybersecurity skill library แบบ open-source ที่ใหญ่ที่สุดสำหรับ AI agent ในปัจจุบัน — 754 skill ระดับใช้งานจริง ครอบคลุม 26 security domain ทั้งหมดอยู่ภายใต้ Apache-2.0 ทุก skill ถูก <span class="term-en">cross-mapped</span> (map ข้าม framework) เข้ากับ 5 framework สำคัญของวงการ (MITRE ATT&amp;CK, NIST CSF 2.0, MITRE ATLAS, MITRE D3FEND, NIST AI RMF) จึงเป็น open-source skill library เดียวที่ครอบคลุมทั้งห้าอย่างเป็นระบบ domain ที่ใหญ่ที่สุดคือ Cloud Security (60 skill), Threat Hunting (55), Threat Intelligence (50), Web App Security (42) และ Network Security (40); เล็กที่สุดคือ Deception Technology (2) และ Compliance &amp; Governance (5)</p>
+  <p>ทำไมถึงต้องมี library นี้? เพราะ LLM ทั่วไปขาดสิ่งที่ senior analyst ใช้ตัดสินใจ — workflow ที่มีโครงสร้าง: ใช้เทคนิคไหนเมื่อไหร่ ต้องเตรียมอะไรก่อน ทำทีละขั้นอย่างไร และจะยืนยันผลอย่างไร library นี้บันทึก workflow จากผู้ปฏิบัติงานจริง ไม่ใช่ summary ที่ generate มา ทุก skill ใช้แค่ ~30 token เพื่อสแกน (อ่านเฉพาะ <code>frontmatter</code>) และ 500&ndash;2,000 token เมื่อโหลดเต็ม — เป็น <span class="term-en">progressive disclosure</span> (เปิดเผยทีละชั้น) ที่ทำให้ agent ค้น 754 skill ได้ในรอบเดียวโดยไม่ระเบิด <span class="term-en">context window</span></p>
+  <p>skill ทุกตัวยึด open standard ของ <a href="https://agentskills.io">agentskills.io</a>: YAML <code>frontmatter</code> สำหรับการค้นเจอภายในเสี้ยววินาที, structured Markdown สำหรับการทำตามทีละขั้น, และไฟล์ <code>references/</code> สำหรับ context เชิงลึก มาตรฐานนี้คือเหตุผลที่ทำให้ทั้ง 754 skill ใช้งานได้ทันทีโดยไม่ต้อง config บน AI platform 26+ ตัว — Claude Code, GitHub Copilot, Cursor, Gemini CLI, Cline และ agent ใดก็ตามที่รองรับ MCP สองคำสั่งติดตั้งครบ</p>
+
+  <pre><code># Recommended: one-shot install via the skills CLI
+npx skills add mukul975/Anthropic-Cybersecurity-Skills
+
+# Fallback: plain git clone
+git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+cd Anthropic-Cybersecurity-Skills</code></pre>
+
+  <p>และนี่คือหน้าตา <code>frontmatter</code> ของ skill หนึ่งตัว — ถือเป็น contract ที่ agent อ่านในระดับมิลลิวินาทีก่อนจะตัดสินใจโหลด body:</p>
+
+  <pre><code>---
+name: acquiring-disk-image-with-dd-and-dcfldd
+description: Create forensically sound bit-for-bit disk images using
+  dd and dcfldd while preserving evidence integrity through hash verification.
+domain: cybersecurity
+subdomain: digital-forensics
+tags:
+  - forensics
+  - disk-imaging
+  - evidence-acquisition
+  - hash-verification
+version: '1.0'
+license: Apache-2.0
+nist_csf:
+  - RS.AN-01
+  - RS.AN-03
+  - DE.AE-02
+  - RS.MA-01
+---</code></pre>
+
   <div class="callout takeaway">
-    <h4>ใจความสำคัญ</h4>
-    <p>จบทุก module ด้วยใจความสำคัญที่ผู้อ่านต้องจำ</p>
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>library คือ <strong>754 skill · 26 domain · 5 framework</strong> เขียนตามมาตรฐาน <code>agentskills.io</code> เพื่อให้ AI agent ที่รองรับหยิบมาใช้ได้ทันทีโดยไม่ต้อง config คุณไม่ต้องท่อง skill ทั้งหมด — agent ทำหน้าที่นั้น คุณแค่ต้องอ่านมันเป็น</p>
   </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>library นี้มี skill กี่ตัว ครอบคลุมกี่ domain กี่ framework และอยู่ภายใต้ license อะไร?</li>
+    <li>ทำไมเลข "~30 token ต่อ skill frontmatter" ถึงเป็นตัวเลขสำคัญที่ทำให้ค้นทั้ง library ในรอบเดียวเป็นไปได้?</li>
+    <li>ติดตั้ง library ได้ 2 ทาง อะไรบ้าง และ README แนะนำทางไหน?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/concept-cybersec-skill-library.md">concept:cybersec-skill-library</a></li>
+    <li>Wiki: <a href="wiki/concept-agentskills-io-standard.md">concept:agentskills-io-standard</a></li>
+    <li>Wiki: <a href="wiki/pattern-installing-skills.md">pattern:installing-skills</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code></li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills">mukul975/Anthropic-Cybersecurity-Skills</a> · <a href="https://agentskills.io">agentskills.io</a></li>
+  </ul>
 </section>
 
 <section id="m2" class="module">
   <div class="num">โมดูล 02</div>
-  <h2>หัวข้อ Module 02</h2>
-  <p class="summary">สรุป 1 ประโยค</p>
-  <p>เนื้อหา...</p>
+  <h2>MITRE ATT&amp;CK</h2>
+  <p class="summary">"how" ของพฤติกรรม adversary ในโลกจริง: 14 tactic, 200+ technique และเป็น framework ที่ถูก map มากที่สุดใน library</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ATT&amp;CK เป็นภาษากลางของวงการ security ยุคใหม่ ทั้ง detection engineer, threat hunter, red team และ IR responder ต่างพูดด้วย T-number ถ้าคุณอ่าน technique ID ของ ATT&amp;CK ออกจาก <code>frontmatter</code> ของ skill และอธิบายความหมายได้ คุณก็ทำงานร่วมกับทีม security ทีมไหนในโลกก็ได้ นี่เป็น framework ที่เป็นรูปธรรมที่สุดในคอร์สนี้ เราจึงให้เวลามากที่สุด</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 1; รู้คร่าวๆ ว่า "PowerShell" และ "phishing" เป็น attack vector</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> เป็นฐานความรู้ระดับโลกที่รวบรวมพฤติกรรม cyber adversary แบบจัดระบบ Enterprise matrix จัด <strong><span class="term-en">tactic</span></strong> (เป้าหมายระดับ "ทำไม") เป็น <strong><span class="term-en">technique</span></strong> ("ทำอย่างไร") และ <strong><span class="term-en">sub-technique</span></strong> (วิธี implement เฉพาะ) library ใช้ Enterprise matrix v15 สำหรับ mapping ปัจจุบัน; README อ้าง v18 (14 tactic · 200+ technique) ATT&amp;CK เป็น framework ที่ถูก map มากที่สุดในห้าตัว: 291 unique technique ครอบคลุมครบ 14/14 tactic การ coverage ของ library ถูกแสดงผลผ่าน ATT&amp;CK Navigator layer file ที่ <code>mappings/attack-navigator-layer.json</code></p>
+  <p>14 tactic ของ Enterprise เรียงตามลำดับ adversary lifecycle ดังนี้:</p>
+  <pre><code>TA0043  Reconnaissance         (gather info about a target)
+TA0042  Resource Development   (build/buy infrastructure & tooling)
+TA0001  Initial Access         (get a foothold)
+TA0002  Execution              (run code on a victim system)
+TA0003  Persistence            (survive reboots, credential rotation)
+TA0004  Privilege Escalation   (gain higher privileges)
+TA0005  Defense Evasion        (avoid detection)
+TA0006  Credential Access      (steal accounts, tokens, hashes)
+TA0007  Discovery              (learn the internal environment)
+TA0008  Lateral Movement       (move host-to-host)
+TA0009  Collection             (gather data of interest)
+TA0011  Command and Control    (talk to compromised systems)
+TA0010  Exfiltration           (steal data)
+TA0040  Impact                 (destroy, encrypt, disrupt)</code></pre>
+  <p>การ coverage ไม่ได้กระจายเท่าๆ กัน <strong>Defense Evasion</strong> (48 technique) และ <strong>Persistence</strong> (36) เป็น tactic ที่ library ครอบคลุมลึกที่สุด; <strong>Impact</strong> (6) ตื้นที่สุด technique ที่ถูกครอบคลุมเยอะที่สุด 10 อันดับแรก ได้แก่ <code>T1059.001</code> PowerShell (26 skill), <code>T1055</code> Process Injection (17), <code>T1053.005</code> Scheduled Task (16), <code>T1566.001</code> Spearphishing Attachment (15), <code>T1558.003</code> Kerberoasting (14), <code>T1078</code> Valid Accounts (13), <code>T1003.006</code> DCSync (13) และ <code>T1071.001</code> Web Protocols (12) เมื่อเห็น ID เหล่านี้ใน frontmatter หรือ body ของ skill คุณจะเข้าใจทันทีว่ามันเข้ารหัสอะไรไว้</p>
+  <p>การ map เป็นแบบสองทาง: ตารางของแต่ละ tactic ระบุทั้ง subdomain ฝั่ง offensive (penetration-testing, red-teaming) และฝั่ง defensive (threat-hunting, soc-operations) red-teaming (24 skill) ครอบคลุมครบทั้ง 14 tactic ในระดับ High intensity — เป็น subdomain ที่ตัดข้ามมากที่สุด <strong>ของควรรู้สำหรับปลายปี 2026:</strong> ATT&amp;CK v19 มีกำหนดออก 28 เมษายน 2026 และจะแยก Defense Evasion (TA0005) เป็นสอง tactic ใหม่คือ <em>Stealth</em> และ <em>Impair Defenses</em> library วางแผนอัปเดต mapping ใน release ที่จะถึง</p>
+
+  <pre><code># Library coverage at a glance
+291 unique techniques (149 parent + ~142 sub-techniques)
+14 / 14 Enterprise tactics covered
+Deepest:  Defense Evasion (48), Persistence (36)
+Shallowest: Impact (6)
+Visual:   mappings/attack-navigator-layer.json (ATT&CK Navigator v4.5)</code></pre>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>ATT&amp;CK ตอบคำถาม "<strong>adversary กำลังทำอะไร?</strong>" ด้วย 14 tactic และ 200+ technique library ครอบคลุมครบทุก tactic และ 291 technique เมื่อ skill อ้าง <code>T1078</code> นั่นคือ Valid Accounts — การใช้ credential ในทางที่ผิดผ่าน login ที่ดูถูกต้อง ท่อง 14 tactic ให้ขึ้นใจ ส่วน technique เปิดดูตอนใช้งาน</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>บอก 14 ATT&amp;CK Enterprise tactic ตามลำดับ lifecycle สอง tactic ไหนที่ library ครอบคลุมลึกที่สุด?</li>
+    <li><code>T1059.001</code> map ไปที่อะไร และมี skill ใน library กี่ตัวที่ครอบคลุม?</li>
+    <li>ATT&amp;CK v19 จะมีอะไรเปลี่ยน และ tactic ไหนกำลังถูกแยกออก?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-attack.md">framework:mitre-attack</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mapping-mitre-attack.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code> · <code>raw/2026-05-09-cybersec-mapping-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://attack.mitre.org/">attack.mitre.org</a> · <a href="https://mitre-attack.github.io/attack-navigator/">MITRE ATT&amp;CK Navigator</a></li>
+  </ul>
 </section>
 
 <section id="m3" class="module">
   <div class="num">โมดูล 03</div>
-  <h2>หัวข้อ Module 03</h2>
-  <p class="summary">สรุป 1 ประโยค</p>
+  <h2>NIST CSF 2.0</h2>
+  <p class="summary">framework 6-function ระดับองค์กร ที่ตอบคำถาม "skill นี้ใช้ในส่วนไหนของ cybersecurity programme ของเรา?"</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ในขณะที่ ATT&amp;CK พูดที่ระดับ technique CSF พูดที่ระดับ programme ทั้ง auditor, CISO และทีม risk ใช้ภาษา CSF ถ้า skill ติดแท็ก <code>RS.AN-01</code> คนใน compliance รู้ทันทีว่ามันเกี่ยวกับ incident analysis ภายใต้ฟังก์ชัน Respond CSF เป็นแกนการค้น skill ที่เน้น compliance ได้ธรรมชาติที่สุดใน library</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 1; ศัพท์ security พื้นฐาน (เคยได้ยินคำว่า "incident", "asset", "policy")</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> เผยแพร่เมื่อกุมภาพันธ์ 2024 จัดกิจกรรม cybersecurity เป็น <strong>6 core function</strong> ที่ครอบคลุม risk-management lifecycle เต็มๆ:</p>
+  <pre><code>GV  Govern    (NEW in 2.0 — strategy, policy, supply chain, oversight)
+ID  Identify  (asset management, risk assessment, supplier risk)
+PR  Protect   (identity, training, data security, platform security)
+DE  Detect    (continuous monitoring, adverse-event analysis)
+RS  Respond   (incident management, analysis, mitigation, communication)
+RC  Recover   (recovery planning, recovery communication)</code></pre>
+  <p>การเปลี่ยนแปลงสำคัญใน 2.0 คือฟังก์ชัน <strong>Govern (GV)</strong> ที่เพิ่มเข้ามาจากเดิม 5 ฟังก์ชัน และการขยาย scope จาก critical infrastructure ไปยังองค์กรทุกประเภท framework แบ่งย่อยเป็น 22 category รวม และ mapping ใน library อ้างถึง 106 subcategory คุณจะเห็น subcategory ID เหล่านี้ (เช่น <code>RS.AN-01</code>, <code>DE.CM-01</code>, <code>PR.IR-01</code>) อยู่ใน skill <code>frontmatter</code> ใต้ฟิลด์ <code>nist_csf:</code> โดยตรง</p>
+  <p>การ coverage ของ library แต่ละฟังก์ชันไม่เท่ากันโดยตั้งใจ จำนวน skill โดยประมาณ: <strong>Govern</strong> ~54, <strong>Identify</strong> ~115, <strong>Protect</strong> ~160, <strong>Detect</strong> ~102, <strong>Respond</strong> ~111, <strong>Recover</strong> ~29 Protect และ Detect ลึกที่สุด; Recover ตื้นที่สุด — ซึ่งก็สะท้อนสภาพตลาด security tooling ในโลกจริง ช่องว่างที่ทีม library ระบุไว้รวมถึง <code>GV.OC</code> (Organizational Context, มีแค่ 5 skill), <code>GV.PO</code> (Policy), <code>PR.AT</code> (Awareness/Training นอกเหนือจาก phishing) และ <code>RC.RP</code>/<code>RC.CO</code> (recovery และ recovery-communication)</p>
+  <p>แต่ละ subdomain ของ library map เข้ากับ CSF function หลักได้ตรงๆ ตัวอย่าง: <code>GV.SC</code> (Supply Chain) → devsecops + container-security; <code>PR.AA</code> (Identity, Auth, Access Control) → identity-access-management + zero-trust-architecture (46 skill); <code>DE.CM</code> (Continuous Monitoring) → soc-operations + threat-hunting + network-security (101 skill); <code>RS.AN</code> (Incident Analysis) → digital-forensics + malware-analysis + threat-intelligence (111 skill) มี 24 subdomain ที่ถูก align รายตัวพร้อมเหตุผล — เช่น cryptography → Protect (PR), <code>PR.DS</code>, "Data confidentiality and integrity at rest and in transit"</p>
+
+  <pre><code># What CSF mapping looks like in a real skill
+---
+name: acquiring-disk-image-with-dd-and-dcfldd
+domain: cybersecurity
+subdomain: digital-forensics
+nist_csf:
+  - RS.AN-01    # Incident analysis: notifications & investigations
+  - RS.AN-03    # Incident analysis: forensic evidence
+  - DE.AE-02    # Adverse event analysis
+  - RS.MA-01    # Incident management: triage & escalation
+---</code></pre>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>CSF 2.0 คือ <strong>กรอบ 6-function ของ lifecycle</strong>: Govern → Identify → Protect → Detect → Respond → Recover ฟิลด์ <code>nist_csf:</code> ใน <code>frontmatter</code> บอก auditor ทันทีว่า skill นี้ map ไปที่ฟังก์ชันและ subcategory ใด — ทำให้การ cross-walk ไปยัง compliance evidence แทบจะเป็นงานเชิงกลไก</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>6 ฟังก์ชันของ CSF 2.0 มีอะไรบ้าง และฟังก์ชันใดที่เพิ่มเข้ามาใน 2.0?</li>
+    <li>ถ้าเห็น <code>nist_csf: [RS.AN-01]</code> ใน skill ตัวหนึ่ง มันเข้ารหัสฟังก์ชันและเจตนาอะไร?</li>
+    <li>ฟังก์ชัน CSF ใดที่ library ครอบคลุมตื้นที่สุด และมันบอกอะไรเราเกี่ยวกับช่องว่างของ open-source coverage?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-nist-csf-20.md">framework:nist-csf-20</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mapping-nist-csf.md</code> · <code>raw/2026-05-09-cybersec-mapping-nist-csf-alignment.md</code></li>
+    <li>Upstream: <a href="https://www.nist.gov/cyberframework">nist.gov/cyberframework</a></li>
+  </ul>
+</section>
+
+<section id="m4" class="module">
+  <div class="num">โมดูล 04</div>
+  <h2>MITRE ATLAS</h2>
+  <p class="summary">ATT&amp;CK ฉบับ AI-native — adversarial tactic และ technique เฉพาะระบบ AI/ML กับ frontier ที่ขยับเร็ว และข้อจำกัดของ source coverage ที่ต้องยอมรับ</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ATT&amp;CK ทั่วไปไม่ครอบคลุม prompt injection, model poisoning หรือ RAG abuse ATLAS ครอบคลุม เมื่อ AI agent กลายเป็น attack surface ที่ใหญ่ขึ้น defender ต้องมีคำศัพท์สำหรับพฤติกรรม adversary เฉพาะ AI — และ library ก็เริ่มเข้ารหัสไว้ นี่ยังเป็น framework แรกในคอร์สนี้ที่เราต้องซื่อสัตย์ว่า: source ของเราบาง</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 2 (โครงสร้าง ATT&amp;CK); mental model ที่ใช้ได้ของ "LLM คือ API ที่อยู่หลัง system prompt"</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://atlas.mitre.org/">MITRE ATLAS</a> เป็นฐานความรู้ที่รวบรวม adversarial tactic, technique และ case study เฉพาะระบบ AI และ ML ในขณะที่ ATT&amp;CK ใช้ ID แบบ <code>T1xxx</code>, ATLAS ใช้ <code>AML.T0xxx</code> library ติดแท็ก skill ที่เกี่ยวข้องกับ AI ผ่านฟิลด์ <code>atlas_techniques:</code> ใน <code>frontmatter</code> เพื่อระบุ skill ที่ตรวจจับหรือป้องกันภัยคุกคามต่อ ML pipeline, น้ำหนัก model, inference API และ workflow แบบ agentic อัตโนมัติ</p>
+  <p>ตาม raw source ของเรา MITRE ATLAS v5.4 ครอบคลุม <strong>16 tactic และ 84 technique</strong> เฉพาะภัยคุกคาม adversarial บน AI/ML ส่วนเสริมในปลายปี 2025 ขยาย coverage ไปยัง attack vector ของ agentic-AI: AI agent context poisoning, การ abuse tool invocation, การยึด MCP server และการ deploy agent ที่เป็นอันตราย ปัจจุบัน library map <strong>81 skill</strong> เข้ากับ technique ของ ATLAS ตามที่ระบุใน ATTACK_COVERAGE doc — แต่เอกสารดังกล่าวอ้างถึง ATLAS v5.5.0 ใหม่กว่า v5.4 ที่ระบุใน README นิดหน่อย (เรื่อง versioning ยังไม่นิ่งจริง)</p>
+  <p>technique ของ ATLAS ที่จะเห็นบ่อยในหลาย skill:</p>
+  <pre><code>AML.T0051  LLM Prompt Injection           (Execution)
+AML.T0054  LLM Jailbreak                  (Privilege Escalation)
+AML.T0088  Generate Deepfakes             (AI Attack Staging)
+AML.T0010  AI Supply Chain Compromise     (Initial Access)
+AML.T0020  Poison Training Data           (Resource Development)
+AML.T0070  RAG Poisoning                  (Persistence)
+AML.T0080  AI Agent Context Poisoning     (Persistence)
+AML.T0056  Extract LLM System Prompt      (Exfiltration)</code></pre>
+
+  <div class="callout">
+    <h4>ความซื่อสัตย์: ช่องว่างของ source coverage</h4>
+    <p>หน้า wiki ของเราเรื่อง ATLAS ระบุคำถามเปิดไว้ตรงๆ: <em>"Library overview README เป็น direct ATLAS source เพียงแหล่งเดียวของเรา; เรายังไม่มี <code>mappings/atlas/README.md</code> ที่ capture ไว้ ความเชื่อมั่นในข้อมูลระดับ technique จึงจำกัด"</em> ให้มอง technique count และ skill count ข้างต้นเป็น "ดีที่สุดเท่าที่มี" ไม่ใช่ authoritative — และตรวจสอบกับ <a href="https://atlas.mitre.org/">atlas.mitre.org</a> เมื่อมันสำคัญ raw source ที่เรามีสองชิ้นยังบอก ATLAS version ไม่ตรงกัน (v5.4 vs v5.5.0); เราไม่รู้ว่าตัวไหนคือ canonical สำหรับสถานะ library ปัจจุบัน</p>
+  </div>
+
+  <p>ถึงแม้ source จะบาง แต่คำแนะนำเชิงปฏิบัติยังชัด: เมื่อเห็นแท็ก <code>AML.T0051</code> บน skill นั่นหมายถึง skill กำลังจัดการเรื่อง prompt-injection defense; เห็น <code>AML.T0070</code> ก็คือ RAG poisoning ID เหล่านั้นเสถียรพอจะใช้งาน; ส่วนโครง tactic taxonomy และยอดรวมต่างๆ คือส่วนที่เราจะตรวจกับ upstream ก่อนยกไปอ้างใน production</p>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>ATLAS คือ "<strong>ATT&amp;CK สำหรับ AI</strong>" — รูปทรงเดียวกัน แต่ TTP เฉพาะ AI พร้อม prefix <code>AML.T0xxx</code> ปัจจุบันมี skill ราว 81 ตัวที่ติดแท็ก ATLAS source ใน raw corpus ของเรายังบาง; ให้เชื่อ technique ID แต่ตรวจสอบ version number กับ upstream เสมอ</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>ATLAS เกี่ยวข้องกับ ATT&amp;CK เชิงโครงสร้างอย่างไร และ identifier ทั้งสองต่างกันอย่างไร?</li>
+    <li>บอก 3 technique ของ ATLAS ที่เฉพาะกับภัยคุกคามแบบ LLM/agentic</li>
+    <li>คำถามเปิดในหน้า wiki ATLAS ของเราคืออะไร และคุณต้องแก้อะไรใน raw corpus เพื่อปิดช่องว่างของ source?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-atlas.md">framework:mitre-atlas</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://atlas.mitre.org/">atlas.mitre.org</a></li>
+  </ul>
+</section>
+
+<section id="m5" class="module">
+  <div class="num">โมดูล 05</div>
+  <h2>MITRE D3FEND</h2>
+  <p class="summary">คู่ตรงข้ามฝั่ง defensive ของ ATT&amp;CK — สิ่งที่ defender ทำเพื่อ harden, detect, isolate, deceive, evict และ restore</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ATT&amp;CK บอกว่า adversary ทำอะไร; D3FEND บอกว่าเราจะทำอะไรกับมัน ทั้งคู่ถูกออกแบบมาให้จับคู่กัน — defensive countermeasure ของ D3FEND ระบุไว้ตรงๆ ว่าป้องกัน technique ใดของ ATT&amp;CK เมื่อ skill บอกว่า "ป้องกัน <code>T1059.001</code>" D3FEND คือ framework ที่ให้คำศัพท์กับ mapping นั้น ข้อจำกัดเรื่อง source coverage เหมือนกับ ATLAS</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 2 (ATT&amp;CK)</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://d3fend.mitre.org/">MITRE D3FEND</a> เป็น knowledge graph ของ defensive countermeasure ที่ NSA สนับสนุนทุน — เป็นด้านกลับของ ATT&amp;CK ในขณะที่ ATT&amp;CK รวบรวมว่า adversary โจมตีอย่างไร D3FEND รวบรวมว่า defender ตอบสนองอย่างไรผ่าน <strong>7 tactical category</strong>:</p>
+  <pre><code>Model    (understand the system you're protecting)
+Harden   (reduce attack surface preemptively)
+Detect   (notice attacker activity)
+Isolate  (contain blast radius)
+Deceive  (lure & study the attacker)
+Evict    (remove attacker access)
+Restore  (recover to a known-good state)</code></pre>
+  <p>D3FEND v1.3 มี <strong>267 defensive technique</strong> กระจายข้าม 7 category ที่สำคัญคือ มันสร้างบน OWL 2 ontology พร้อมเลเยอร์ Digital Artifact ที่ใช้ร่วมกัน ซึ่ง map defensive countermeasure เข้ากับ offensive technique ของ ATT&amp;CK แบบสองทาง — ทำให้เป็น framework คู่ขนานที่เป็นธรรมชาติที่สุดสำหรับ ATT&amp;CK mapping ใน <code>frontmatter</code> ของ skill defensive countermeasure จะปรากฏใต้ <code>d3fend_techniques:</code></p>
+  <p>ปัจจุบัน library map <strong>11 skill</strong> เข้ากับ defensive countermeasure ของ D3FEND — น้อยที่สุดในห้า framework ตาม ATTACK_COVERAGE doc ฟิลด์ <code>d3fend_techniques</code> ของแต่ละ skill จะ list defensive countermeasure 5 อันดับแรกที่เกี่ยวข้องที่สุด ซึ่งสกัดมาจากแท็ก ATT&amp;CK technique ของ skill นั้น พูดอีกแบบคือ D3FEND mapping ใน library เป็นสิ่งที่ <em>derived</em> มาจาก ATT&amp;CK mapping ไม่ได้เขียนขึ้นแยกต่างหาก</p>
+  <p>นี่คือหนึ่งในไม่กี่ skill ที่มีแท็ก D3FEND จริงใน library — <code>analyzing-threat-actor-ttps-with-mitre-attack</code> — แสดงวิธีที่ฟิลด์ถูกเติม:</p>
+
+  <pre><code>---
+name: analyzing-threat-actor-ttps-with-mitre-attack
+domain: cybersecurity
+subdomain: threat-intelligence
+nist_csf:
+  - ID.RA-01
+  - ID.RA-05
+  - DE.CM-01
+  - DE.AE-02
+d3fend_techniques:
+  - Executable Denylisting
+  - Execution Isolation
+  - File Metadata Consistency Validation
+  - Content Format Conversion
+  - File Content Analysis
+---</code></pre>
+
+  <div class="callout">
+    <h4>ความซื่อสัตย์: ช่องว่าง source coverage + ความไม่สม่ำเสมอของ format</h4>
+    <p>หน้า wiki ของเราเรื่อง D3FEND ระบุคำถามเปิดไว้สองข้อ ข้อแรก: <em>"Library overview README เป็น direct D3FEND source เพียงแหล่งเดียว; เรายังไม่มี <code>mappings/d3fend/README.md</code> หรือตาราง per-technique ใดๆ ตัวเลข 11 skill และ derivation methodology ต้องการการยืนยันจาก primary source"</em> ข้อที่สอง รูปแบบของฟิลด์ไม่สม่ำเสมอในของจริง — <code>analyzing-threat-actor-ttps-with-mitre-attack</code> ใช้ชื่อแบบเป็นมิตร ("Executable Denylisting") ขณะที่ตัวอย่างใน README ใช้ ID ที่มี <code>D3-</code> นำหน้า ("D3-MA, D3-PSMD") ทั้งสองรูปแบบใช้ได้; ให้คาดหวังเจอทั้งคู่ ถือข้อมูลระดับ technique เป็น "ดีที่สุดเท่าที่มี"</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>D3FEND คือ <strong>คู่แฝดฝั่ง defensive ของ ATT&amp;CK</strong>: 267 technique ใน 7 category (Model · Harden · Detect · Isolate · Deceive · Evict · Restore) coverage ของ library ยังเล็ก (11 skill), ฟิลด์รับได้ทั้งชื่อแบบเป็นมิตรและ ID ที่มี <code>D3-</code> นำหน้า และ raw source ของเรายังบาง ใช้ D3FEND เมื่อต้องบอกว่า <em>defender ทำอะไร</em> ควบคู่กับ <em>attacker ทำอะไร</em> ของ ATT&amp;CK</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>บอก 7 tactical category ของ D3FEND ตัวไหนที่ไม่อยู่ในคำศัพท์ของ ATT&amp;CK เลย?</li>
+    <li>D3FEND mapping ใน library นี้ถูก derive อย่างไร — เขียนขึ้นแยกต่างหาก หรือคำนวณจากแท็ก ATT&amp;CK?</li>
+    <li>ถ้าเห็นทั้ง <code>D3-MA</code> และ "Executable Denylisting" เป็นค่าใน <code>d3fend_techniques</code> คุณควรสรุปอะไรเกี่ยวกับ format ที่ฟิลด์นี้รองรับ?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-mitre-d3fend.md">framework:mitre-d3fend</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://d3fend.mitre.org/">d3fend.mitre.org</a></li>
+  </ul>
+</section>
+
+<section id="m6" class="module">
+  <div class="num">โมดูล 06</div>
+  <h2>NIST AI RMF</h2>
+  <p class="summary">framework บริหารความเสี่ยงเฉพาะ AI — Govern, Map, Measure, Manage — ที่ผูกเรื่อง AI risk เข้ากับ cybersecurity และมีน้ำหนักเชิงกฎหมาย</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> AI RMF คือ framework ที่เชื่อม "นี่คือ cybersecurity skill" กับ "นี่คือ AI-systems-governance concern" ยังเป็นไม่กี่ framework ในคอร์สนี้ที่มีน้ำหนักเชิงกฎหมายโดยตรง — Colorado AI Act ให้ legal safe harbour กับองค์กรที่ปฏิบัติตาม NIST AI RMF ถ้าคุณสร้าง skill ที่เกี่ยวข้องกับพฤติกรรม model, การ deploy หรือ AI-system risk คุณจะต้อง tag ที่นี่</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 3 (NIST CSF — ตระกูลคำศัพท์เดียวกัน); โมดูล 4 (ATLAS — ภัย AI ที่ใกล้กัน)</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p><a href="https://airc.nist.gov/AI_RMF">NIST AI Risk Management Framework</a> (AI RMF 1.0) นิยาม <strong>4 core function</strong> สำหรับการพัฒนา AI ที่น่าเชื่อถือ:</p>
+  <pre><code>GOVERN    (policies, accountability, risk strategy)
+MAP       (context, AI capabilities, intended purpose)
+MEASURE   (test, evaluate, verify trustworthiness)
+MANAGE    (prioritize risk responses, monitor in production)</code></pre>
+  <p>ตาม raw source ของเรา AI RMF 1.0 มี <strong>72 subcategory</strong> กระจายใน 4 ฟังก์ชัน <strong>GenAI Profile</strong> (AI 600-1, กรกฎาคม 2024) เพิ่ม <strong>12 risk category</strong> ที่เฉพาะเจาะจงกับ generative AI — รวมถึง confabulation, data privacy, prompt injection และ supply-chain risk library ติดแท็ก skill ที่เกี่ยวกับ AI ผ่านฟิลด์ <code>nist_ai_rmf:</code> ใน <code>frontmatter</code> ที่ list subcategory ID ที่เกี่ยวข้อง</p>
+  <p>มุมเชิงกฎหมายมีน้ำหนัก: <strong>Colorado AI Act</strong> (มีผลบังคับกุมภาพันธ์ 2026) ให้ legal safe harbour กับองค์กรที่ปฏิบัติตาม NIST AI RMF ทำให้ mapping เหล่านี้มากกว่าแค่ best practice — เป็น compliance evidence โดยตรง รัฐอื่นๆ ใน US และ regulator นานาชาติหลายแห่งกำลังจับตา framework เดียวกัน การลงทุนใน AI RMF tagging วันนี้จึงให้ผลตอบแทนเพิ่มขึ้นเรื่อยๆ</p>
+  <p>ปัจจุบัน library map <strong>85 skill</strong> เข้ากับ subcategory ของ NIST AI RMF coverage กระจายครบ 4 core function: <code>GOVERN-1.1/6.1/6.2</code>, <code>MAP-5.1/5.2/1.6</code>, <code>MEASURE-2.5/2.7/2.8/2.11</code>, <code>MANAGE-2.4/3.1</code> subcategory เฉพาะ GenAI ที่ถูกใช้ ได้แก่ <code>GOVERN-6.1</code> และ <code>GOVERN-6.2</code> (responsible deployment policies) นี่คือตัวอย่าง <code>frontmatter</code> จริงจาก <code>building-cloud-siem-with-sentinel</code>:</p>
+
+  <pre><code>---
+name: building-cloud-siem-with-sentinel
+domain: cybersecurity
+subdomain: cloud-security
+nist_ai_rmf:
+  - MEASURE-2.7
+  - MAP-5.1
+  - MANAGE-2.4
+atlas_techniques:
+  - AML.T0070   # RAG poisoning
+  - AML.T0066
+  - AML.T0082
+nist_csf:
+  - PR.IR-01
+  - ID.AM-08
+  - GV.SC-06
+  - DE.CM-01
+---</code></pre>
+
+  <div class="callout">
+    <h4>ความซื่อสัตย์: ช่องว่างของ source coverage</h4>
+    <p>ข้อจำกัดเดียวกับ ATLAS และ D3FEND หน้า wiki ของเราระบุไว้: <em>"Library overview README + ย่อหน้า coverage ใน ATTACK_COVERAGE เป็น AI RMF source ทั้งหมดที่เรามี; เรายังไม่มี <code>mappings/nist-ai-rmf/README.md</code> ตัวเลข 72 subcategory และ 12 GenAI risk category ไม่ได้ถูก enumerate ในไฟล์ raw ใดเลย"</em> ชื่อฟังก์ชันและโครงสร้างระดับสูงเชื่อถือได้; แต่ subcategory count เฉพาะ และ interplay ระหว่าง AI-RMF กับ ATLAS ยังเป็นคำถามเปิด ตรวจสอบกับ <a href="https://airc.nist.gov/AI_RMF">airc.nist.gov</a> สำหรับการตัดสินใจระดับ production</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>AI RMF ให้แว่น 4-function สำหรับ AI-system risk: <strong>Govern → Map → Measure → Manage</strong> ปัจจุบันมี ~85 skill ใน library ที่ติดแท็ก <code>nist_ai_rmf:</code> และ Colorado AI Act ทำให้แท็กเหล่านี้มีน้ำหนัก compliance ในใจให้จับคู่มันกับ ATLAS (catalog ของภัยคุกคาม AI) เพื่อครอบคลุม AI security แบบเต็ม</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>4 ฟังก์ชันหลักของ AI RMF คืออะไร และ GenAI Profile เพิ่มอะไรเข้ามา?</li>
+    <li>ทำไม safe-harbour ของ Colorado AI Act ถึงเกี่ยวข้องกับการ tag <code>nist_ai_rmf</code> ใน <code>frontmatter</code>?</li>
+    <li>AI RMF ต่างจาก MITRE ATLAS เชิงเจตนาอย่างไร — scope เดียวกัน หรือเป็นแว่นที่เสริมกัน?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/framework-nist-ai-rmf.md">framework:nist-ai-rmf</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · <code>raw/2026-05-09-cybersec-attack-coverage.md</code></li>
+    <li>Upstream: <a href="https://airc.nist.gov/AI_RMF">airc.nist.gov/AI_RMF</a></li>
+  </ul>
+</section>
+
+<section id="m7" class="module">
+  <div class="num">โมดูล 07</div>
+  <h2>การ map ข้าม framework ในทางปฏิบัติ</h2>
+  <p class="summary">หนึ่ง skill ห้า framework: วิธีอ่าน mapping ทุกตัวที่ skill ถือไว้ อนุมาน mapping ที่ขาด และเปลี่ยน playbook หนึ่งให้กลายเป็น evidence สำหรับ compliance, detection และ purple-team พร้อมๆ กัน</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> นี่คือโมดูลที่อธิบายคุณค่าหลักของ library คุณได้เห็นทั้ง 5 framework แยกกันมาแล้ว ประเด็นของ library คือ skill ที่เขียนดีหนึ่งตัวจะกลายเป็น <em>พร้อมกัน</em> ทั้ง detection-engineering artifact, compliance attestation, AI-risk control และคู่ของ offensive-defensive — โดยไม่ต้องเขียนเอกสารห้าฉบับ ที่นี่คุณจะเรียนวิธีอ่านมัน</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 2&ndash;6 (ทั้ง 5 framework)</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p>ตัวอย่าง headline ใน README ของ library แสดง skill หนึ่งตัวที่ map เข้ากับทั้งห้า: <code>analyzing-network-traffic-of-malware</code> ระบุ <code>T1071</code> (ATT&amp;CK), <code>DE.CM</code> (NIST CSF), <code>AML.T0047</code> (ATLAS), <code>D3-NTA</code> (D3FEND) และ <code>MEASURE-2.6</code> (AI RMF) หนึ่ง skill compliance ติ๊กถูกห้าช่อง นั่นคือ bet ของ library</p>
+  <p>แต่ — ที่สำคัญมาก — skill ส่วนใหญ่ <strong>ไม่ได้</strong> เติมครบทั้ง 5 ฟิลด์ coverage เดินตามความเกี่ยวข้อง ไม่ใช่กระดานคะแนน <code>acquiring-disk-image-with-dd-and-dcfldd</code> ระบุแค่ <code>nist_csf</code> (ไม่มี atlas/d3fend/ai_rmf/mitre_attack) <code>analyzing-threat-actor-ttps-with-mitre-attack</code> ระบุ <code>nist_csf</code> + <code>d3fend_techniques</code> เท่านั้น — แม้เนื้อหาจะเป็นเรื่อง ATT&amp;CK ทั้งหมด <code>building-cloud-siem-with-sentinel</code> ระบุสาม framework (<code>nist_ai_rmf</code> + <code>atlas_techniques</code> + <code>nist_csf</code>) แต่ไม่มีฟิลด์ <code>d3fend</code> หรือ <code>mitre_attack</code> ทั้งที่ workflow ใน body map detection rule เข้ากับ technique ของ ATT&amp;CK ตรงๆ mapping ที่คุณ <em>เห็น</em> ไม่ใช่ทั้งหมดที่ skill <em>มี</em></p>
+  <p>นี่คือ procedure สำหรับการอ่าน skill ครบ 5 framework:</p>
+
+  <pre><code># Cross-framework reading procedure
+
+1. Read the frontmatter for explicit declarations
+   Look for: nist_csf, mitre_attack, atlas_techniques,
+             d3fend_techniques, nist_ai_rmf
+
+2. Read the body's "Workflow" and "Tools & Systems"
+   Implicit ATT&CK technique IDs often appear here even
+   when the frontmatter is silent. Look for T-numbers.
+
+3. Cross-walk via the mapping directory
+   mappings/mitre-attack/   per-technique → which skills
+   mappings/nist-csf/       per-subcategory → which skills
+   mappings/owasp/          OWASP → ATT&CK → CSF tables
+
+4. Classify intent
+   Offensive (red team / pentest)   vs.
+   Defensive (SOC / IR / threat hunt)
+
+5. Use ATT&CK Navigator to visualise
+   mappings/attack-navigator-layer.json (color-coded coverage)</code></pre>
+
+  <p>ผลตอบแทนของ cross-mapping แยกได้ 4 กลุ่ม: <strong>threat-informed defence</strong> (จัดลำดับ skill ตามพฤติกรรม adversary จริง), <strong>gap analysis</strong> (หา technique ที่ยังไม่ครอบคลุม), <strong>purple-team exercise</strong> (จับคู่ skill ฝั่ง offensive และ defensive ผ่าน ATT&amp;CK technique เดียวกัน) และ <strong>agent-driven discovery</strong> (query skill ตาม framework ID — "ดูทุกตัวที่ติดแท็ก <code>DE.CM-01</code>") mapping directory ของ library เป็นแบบสองทางด้วย: มีตาราง OWASP→ATT&amp;CK และตาราง OWASP→CSF ดังนั้น skill ของ web/app จึง cross-walk ระหว่างคำศัพท์ web-vuln ฝั่ง offensive กับ framework ที่กว้างกว่าได้</p>
+
   <div class="callout lab">
-    <h4>Lab — ลองทำเลย</h4>
-    <p>โมดูล hands-on จบด้วย Lab callout บอกผู้เรียนว่าให้ทำอะไรพร้อมคำสั่งจริง</p>
+    <h4>Lab — ลองทำเลย: อ่าน skill ครบ 5 framework</h4>
+    <p>เปิด <code>raw/2026-05-09-cybersec-skill-cloud-siem.md</code> ใน repo นี้ จากนั้น:</p>
+    <ol>
+      <li>list ทุก framework field ที่ระบุใน <code>frontmatter</code> และค่าของแต่ละตัว</li>
+      <li>scan body หา ATT&amp;CK technique ID ที่ปรากฏ แต่ <em>ไม่ได้</em> อยู่ในฟิลด์ <code>mitre_attack:</code> ของ <code>frontmatter</code> (มีหลายตัว — body map detection rule เข้ากับ ATT&amp;CK โดยตรง)</li>
+      <li>เขียน summary หนึ่งย่อหน้าสรุปสิ่งที่ skill นี้สอน จัดเรียงตาม framework: ATT&amp;CK → CSF → ATLAS → D3FEND → AI RMF</li>
+      <li>ระบุว่าฟิลด์ framework ใด <em>ที่ขาด</em> และโต้แย้ง (หนึ่งประโยค) ว่าควรเติมหรือไม่ระบุก็ถูกแล้ว</li>
+    </ol>
+    <p>ทำซ้ำกับ <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code> — สังเกตว่ามีแค่ <code>nist_csf</code> เท่านั้น และตัดสินว่าคุณจะโต้แย้งให้เพิ่ม <code>T1005</code> (Data from Local System) ในมุม read-offensive หรือไม่</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>cross-framework mapping คือ feature เด่นของ library แต่มัน <strong>ไม่สมมาตร</strong>: ไม่ใช่ทุก skill ที่เติมทุกฟิลด์ และ body มักพ่วง technique ID ที่ <code>frontmatter</code> ไม่ได้ระบุ อ่านทั้งสองส่วน อนุมานช่องว่าง และอย่าลงโทษ skill ที่ไม่ระบุ framework ที่ไม่เกี่ยวข้อง — coverage เดินตามความเกี่ยวข้อง</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>quote ตัวอย่าง canonical "หนึ่ง skill ห้า framework" จาก README พร้อม framework ID ครบทั้งห้า</li>
+    <li>ทำไม <code>building-cloud-siem-with-sentinel</code> ถึงไม่ระบุฟิลด์ <code>mitre_attack:</code> ใน <code>frontmatter</code> แม้ body จะ map detection rule เข้ากับ ATT&amp;CK?</li>
+    <li>บอก 4 ผลตอบแทนของ cross-framework mapping (threat-informed defence, gap analysis, purple-team, agent-driven discovery) พร้อมตัวอย่างหนึ่งบรรทัดของแต่ละข้อ</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/concept-cross-mapping.md">concept:cross-mapping</a></li>
+    <li>Wiki: <a href="wiki/pattern-cross-mapping-in-practice.md">pattern:cross-mapping-in-practice</a></li>
+    <li>Wiki sample skills: <a href="wiki/skill-cloud-siem.md">skill:cloud-siem</a> · <a href="wiki/skill-ir-playbook.md">skill:ir-playbook</a> · <a href="wiki/skill-threat-actor-ttps.md">skill:threat-actor-ttps</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-mappings-overview.md</code></li>
+  </ul>
+</section>
+
+<section id="m8" class="module">
+  <div class="num">โมดูล 08</div>
+  <h2>เดินทะลุ skill จริงหนึ่งตัว</h2>
+  <p class="summary">กายวิภาคของ <code>SKILL.md</code> จริง end-to-end — <code>frontmatter</code>, When-to-Use, Workflow, Verification — โดยใช้ <code>acquiring-disk-image-with-dd-and-dcfldd</code> จาก library</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> ที่ผ่านมาคุณอ่าน <code>frontmatter</code> เป็นชิ้นๆ แยกกัน ที่นี่คุณจะอ่าน <code>SKILL.md</code> ครบเหมือน agent อ่าน — ตั้งแต่ต้นจนจบ ตัดสินว่าจะ invoke เมื่อไหร่ จะรันอะไร และยืนยันผลอย่างไร เมื่อจบโมดูลนี้ skill ตัวใดในจำนวน 754 ตัวจะรู้สึกอ่านได้สบาย</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 3 (CSF — skill นี้พึ่ง <code>RS.AN</code> หนัก); โมดูล 7 (procedure สำหรับ cross-mapping)</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p>ทุก skill เดินตามโครงสร้างบนดิสก์ที่สม่ำเสมอตามมาตรฐาน <code>agentskills.io</code>: <code>SKILL.md</code> ที่มี YAML <code>frontmatter</code> + body แบบ Markdown บวกกับ directory เสริมอย่าง <code>references/</code>, <code>scripts/</code> และ <code>assets/</code> body แบบ Markdown เองก็เดินตาม contract แบบตายตัว: <strong>When to Use</strong> (เงื่อนไข trigger), <strong>Prerequisites</strong> (เครื่องมือ/สิทธิ์), <strong>Workflow</strong> (คำสั่งและจุดตัดสินใจทีละขั้น), <strong>Verification</strong> (วิธียืนยันความสำเร็จ) skill หลายตัวเพิ่ม <strong>Key Concepts</strong>, <strong>Tools &amp; Systems</strong>, <strong>Common Scenarios</strong> และ <strong>Output Format</strong></p>
+  <p>skill ที่จะเดินด้วยกันคือ <code>acquiring-disk-image-with-dd-and-dcfldd</code> จาก subdomain digital-forensics ใช้เมื่อต้องทำสำเนา forensic ของ drive ต้องสงสัย: incident response, chain of custody ทางกฎหมาย หรือก่อนการวิเคราะห์ใดๆ ที่อาจทำลายหลักฐาน</p>
+
+  <h4>1. Frontmatter</h4>
+  <pre><code>---
+name: acquiring-disk-image-with-dd-and-dcfldd
+description: Create forensically sound bit-for-bit disk images using
+  dd and dcfldd while preserving evidence integrity through hash verification.
+domain: cybersecurity
+subdomain: digital-forensics
+tags:
+  - forensics
+  - disk-imaging
+  - evidence-acquisition
+  - dd
+  - dcfldd
+  - hash-verification
+version: '1.0'
+author: mahipal
+license: Apache-2.0
+nist_csf:
+  - RS.AN-01
+  - RS.AN-03
+  - DE.AE-02
+  - RS.MA-01
+---</code></pre>
+  <p>อ่านมันแบบที่ agent อ่าน: <code>name</code> + <code>description</code> + <code>tags</code> คือ surface สำหรับการค้นเจอ (~30 token) agent จะโหลด body ก็ต่อเมื่อ <code>frontmatter</code> ทำคะแนนสูงกับ prompt ของผู้ใช้ สังเกตว่า skill นี้ระบุ <strong>เพียง</strong> <code>nist_csf</code> — ไม่มี atlas/d3fend/ai_rmf/mitre_attack coverage เดินตามความเกี่ยวข้อง: forensic disk imaging เป็นกิจกรรมในกลุ่ม Respond-และ-Detect ตามภาษา CSF และไม่ได้เป็นภัย AI โดยธรรมชาติ</p>
+
+  <h4>2. When to Use</h4>
+  <p>5 เงื่อนไข trigger ดึงตรงจาก <code>SKILL.md</code>:</p>
+  <ul>
+    <li>ทำสำเนา forensic ของ drive ต้องสงสัยเพื่อสืบสวน</li>
+    <li>IR เก็บหลักฐาน volatile บน disk ก่อนวิเคราะห์</li>
+    <li>คดีทางกฎหมายที่ต้องการ bit-for-bit copy ที่ผ่านการยืนยัน</li>
+    <li>ก่อนการวิเคราะห์ใดๆ ที่อาจทำลายข้อมูลบนอุปกรณ์เก็บข้อมูล</li>
+    <li>การ image จาก physical drive, USB device หรือ memory card</li>
+  </ul>
+
+  <h4>3. Prerequisites</h4>
+  <p>Linux forensic workstation (SIFT, Kali, distro ใดก็ได้); <code>dd</code> หรือ <code>dcfldd</code>; <strong>write-blocker hardware หรือ software write-blocking ที่ตั้งค่าแล้ว</strong> (ข้อนี้ไม่ต่อรอง); destination drive ใหญ่กว่า source; root/sudo; utility สำหรับ SHA-256/MD5</p>
+
+  <h4>4. Workflow (6 ขั้น)</h4>
+  <p>ระบุและ write-protect อุปกรณ์ → เตรียม destination + บันทึก source → acquire ด้วย <code>dd</code> → acquire ด้วย <code>dcfldd</code> (วิธี forensic ที่แนะนำ มาพร้อม built-in hashing และ split output) → ตรวจ integrity → บันทึกการ acquisition นี่คือขั้นที่ 4 หัวใจของ skill — ดึงตรงจาก <code>SKILL.md</code>:</p>
+
+  <pre><code># Acquire image with built-in hashing and split output
+dcfldd if=/dev/sdb \
+   of=/cases/case-2024-001/images/evidence.dd \
+   hash=sha256,md5 \
+   hashwindow=1G \
+   hashlog=/cases/case-2024-001/hashes/acquisition_hashes.txt \
+   bs=4096 \
+   conv=noerror,sync \
+   errlog=/cases/case-2024-001/logs/dcfldd_errors.log
+
+# Acquire with verification pass
+dcfldd if=/dev/sdb \
+   of=/cases/case-2024-001/images/evidence.dd \
+   hash=sha256 \
+   hashlog=/cases/case-2024-001/hashes/verification.txt \
+   vf=/cases/case-2024-001/images/evidence.dd \
+   verifylog=/cases/case-2024-001/logs/verify.log</code></pre>
+
+  <h4>5. Verification</h4>
+  <p>hash image ที่ได้ diff กับ pre-hash ของ source, hash source ใหม่หลัง acquisition และยืนยันว่า source ไม่ถูกแก้ไข สัญญาหลักของ skill นี้คือ "bit-for-bit พร้อมหลักฐาน integrity เชิง cryptographic" — และ verification คือขั้นที่รักษาสัญญานั้น</p>
+
+  <h4>6. Key Concepts &amp; Tools</h4>
+  <p>body ของ <code>SKILL.md</code> ยังมีตาราง <strong>Key Concepts</strong> (bit-for-bit copy, write blocker, hash verification, block size, <code>conv=noerror,sync</code>, chain of custody, split imaging, raw/dd format), ตาราง <strong>Tools &amp; Systems</strong> (<code>dd</code>, <code>dcfldd</code>, <code>dc3dd</code>, <code>sha256sum</code>, <code>blockdev</code>, <code>hdparm</code>, <code>smartctl</code>, <code>lsblk</code>), 4 <strong>Common Scenarios</strong> ที่เขียนละเอียด (laptop ต้องสงสัย, USB drive, การ acquire แบบ remote ผ่าน SSH, drive ที่กำลังพังด้วย <code>ddrescue</code>) และ template <strong>Output Format</strong> สำหรับ summary acquisition สุดท้าย</p>
+
+  <div class="callout lab">
+    <h4>Lab — ลองทำเลย: เดินด้วยตัวเอง</h4>
+    <p>อ่าน skill จากต้นจบที่ <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code> จากนั้นตอบ:</p>
+    <ol>
+      <li>โดยไม่ดู <code>frontmatter</code> อีก: skill นี้ map ไปที่ฟังก์ชันและ category ใดของ CSF เป็นหลัก เพราะอะไร?</li>
+      <li>ถ้าคุณกำลัง image drive ที่กำลังพัง (Scenario 4) คุณจะเปลี่ยนอะไรในขั้นที่ 3 และ skill แนะนำให้ใช้ tool ใดเพิ่ม?</li>
+      <li>ตาราง Key Concepts highlight <code>conv=noerror,sync</code> flag combination นี้ทำอะไร และทำไมงาน forensic ถึงต้องการมันเป็นพิเศษ?</li>
+      <li>คำถามเปิดจาก wiki ของเรา: skill นี้ <em>ควร</em> ติดแท็ก ATT&amp;CK <code>T1005</code> (Data from Local System) ด้วยหรือไม่? โต้แย้ง yes หรือ no ในหนึ่งย่อหน้า</li>
+    </ol>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>ทุก <code>SKILL.md</code> เดินตาม contract เดียวกันสี่ section: <strong>When to Use → Prerequisites → Workflow → Verification</strong> <code>frontmatter</code> คือ surface สำหรับการค้นเจอของ agent; body คือ playbook อ่านตามลำดับนั้น — <code>frontmatter</code> เพื่อความเกี่ยวข้อง body เพื่อ execution — แล้ว skill ตัวใดในจำนวน 754 ก็เปิดออกได้</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>บอก 4 section หลักที่ทุก <code>SKILL.md</code> ต้องมี ตามลำดับ</li>
+    <li>ทำไม skill disk-imaging นี้ถึงระบุแค่ <code>nist_csf</code> และไม่มี framework ฟิลด์อื่น?</li>
+    <li><code>dd</code> กับ <code>dcfldd</code> ต่างกันอย่างไรใน skill นี้ และ skill ชอบตัวใดสำหรับ forensic acquisition?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/pattern-skill-anatomy.md">pattern:skill-anatomy</a></li>
+    <li>Wiki: <a href="wiki/skill-acquire-disk-image.md">skill:acquire-disk-image</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-skill-acquire-disk-image.md</code> (capture ของ <code>SKILL.md</code> เต็ม)</li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/main/skills/acquiring-disk-image-with-dd-and-dcfldd/SKILL.md">live SKILL.md on GitHub</a></li>
+  </ul>
+</section>
+
+<section id="m9" class="module">
+  <div class="num">โมดูล 09</div>
+  <h2>สร้าง security skill ของตัวเอง</h2>
+  <p class="summary">จาก directory เปล่าสู่ skill ที่พร้อม PR: เลือก domain, เขียน <code>frontmatter</code>, เติม 4 section ของ body, เพิ่ม helper, validate</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> library นี้มีอยู่ได้เพราะ practitioner ช่วยกันส่ง skill เข้ามา หลังจบโมดูลนี้คุณจะ author <code>SKILL.md</code> จากศูนย์ได้ validate กับมาตรฐาน <code>agentskills.io</code> และส่ง PR ได้ Capstone (โมดูล 10) ต่อยอดจากตรงนี้โดยตรง</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 8 (อ่าน <code>SKILL.md</code> เต็มได้แล้ว); โมดูล 7 (map ข้าม framework เป็น)</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p>การ author skill คือ 6 การตัดสินใจ ทำตามลำดับ:</p>
+  <ol>
+    <li><strong>เลือก domain และ subdomain</strong> มี 26 domain ที่ใหญ่ที่สุดคือ cloud-security, threat-hunting, threat-intelligence, web-app-security, network-security เล็กที่สุดคือ deception-technology และ compliance-governance ถ้าเติมช่องว่าง ดูช่องว่าง CSF จากโมดูล 3 (<code>GV.OC</code>, <code>GV.PO</code>, <code>PR.AT</code>, <code>RC.RP</code>/<code>RC.CO</code>) — ทีม library ระบุไว้แล้ว</li>
+    <li><strong>เขียน <code>frontmatter</code></strong> <code>name</code> เป็น kebab-case (1&ndash;64 ตัวอักษร), <code>description</code> ที่ keyword-rich, <code>domain</code>, <code>subdomain</code>, array <code>tags</code>, <code>version</code>, <code>author</code>, <code>license: Apache-2.0</code> จากนั้นเพิ่ม framework mapping เฉพาะที่เกี่ยวข้องจริงๆ</li>
+    <li><strong>เติม 4 section ของ body</strong> When to Use (เงื่อนไข trigger ~5 บูลเล็ต), Prerequisites (เครื่องมือ + สิทธิ์), Workflow (ขั้นมีหมายเลข ใส่ shell command จริง), Verification (วิธียืนยันว่าสำเร็จ)</li>
+    <li><strong>เพิ่ม <code>references/</code></strong> <code>references/standards.md</code> สำหรับ framework mapping (โดยเฉพาะรายละเอียด ATT&amp;CK — มักอยู่ที่นี่ ไม่ใช่ใน <code>frontmatter</code>), <code>references/workflows.md</code> สำหรับ context ลึกขึ้น</li>
+    <li><strong>เพิ่ม <code>scripts/</code></strong> ถ้า skill มีขั้นเชิงคำนวณที่ทำซ้ำได้ ห่อเป็น <code>scripts/&lt;name&gt;.py</code> หรือ <code>.sh</code> practitioner จริงส่งโค้ดที่รันได้ ไม่ใช่ pseudocode</li>
+    <li><strong>Validate และส่ง PR</strong> ความสอดคล้องกับ <code>agentskills.io</code> ถูก enforce โดย review จาก upstream: ทุก PR ถูก review ทั้งความถูกต้องเชิงเทคนิคและความสอดคล้องกับมาตรฐานภายใน 48 ชั่วโมง</li>
+  </ol>
+
+  <p>นี่คือ stub skeleton — copy แล้ว rename แล้วเติม mapping ใน <code>frontmatter</code> เป็น <em>optional</em> per framework: ระบุเฉพาะที่ใช้จริง coverage เดินตามความเกี่ยวข้อง ไม่ใช่ checklist</p>
+
+  <pre><code># &lt;skills/&gt;your-skill-name/SKILL.md
+---
+name: your-skill-name
+description: One sentence. Keyword-rich, written for agent discovery.
+  Mention the tools, the technique, and the trigger condition.
+domain: cybersecurity
+subdomain: &lt;pick from the 26&gt;
+tags:
+  - &lt;3-7 specific tags an agent would search on&gt;
+version: '1.0'
+author: &lt;your-handle&gt;
+license: Apache-2.0
+# Framework mappings — declare only what applies. Coverage tracks relevance.
+nist_csf:
+  - &lt;e.g. DE.CM-01&gt;
+mitre_attack:
+  - &lt;e.g. T1078&gt;
+# atlas_techniques:    # only if AI/ML threats are in scope
+# d3fend_techniques:   # if you have defensive-technique mappings
+# nist_ai_rmf:         # if AI risk management applies
+---
+
+# &lt;Title — same as `name` but human-readable&gt;
+
+## When to Use
+- Trigger condition 1 (concrete, not abstract)
+- Trigger condition 2
+- ...
+
+## Prerequisites
+- Tools (with versions)
+- Access (root? cloud creds? specific platform?)
+- Knowledge assumed
+
+## Workflow
+
+### Step 1: &lt;action verb + outcome&gt;
+```bash
+# real shell commands here
+```
+
+### Step 2: ...
+
+## Verification
+- How to confirm success: hash match, diff output, log entry, etc.
+- What "done" looks like.
+
+## Key Concepts (optional)
+| Concept | Description |
+
+## Tools &amp; Systems (optional)
+| Tool | Purpose |
+
+## Common Scenarios (optional)
+**Scenario 1:** ...
+
+## Output Format (optional)
+```
+&lt;template for the artefact the skill produces&gt;
+```</code></pre>
+
+  <p>รายละเอียดสำคัญจาก wiki ของเรา: <strong>ฟิลด์ mapping ใน <code>frontmatter</code> ถูกเติมไม่สม่ำเสมอใน skill จริง</strong> ตัวอย่างจริง — <code>acquiring-disk-image-with-dd-and-dcfldd</code> ระบุแค่ <code>nist_csf</code>; <code>building-incident-response-playbook</code> ระบุ <code>mitre_attack</code> + <code>nist_csf</code>; <code>building-cloud-siem-with-sentinel</code> ระบุ <code>nist_csf</code> + <code>atlas_techniques</code> + <code>nist_ai_rmf</code> อย่าปลอม mapping ให้ดูครอบคลุม ซื่อสัตย์กับ scope</p>
+
+  <p>หมายเหตุเพิ่ม: ATT&amp;CK technique mapping บางครั้งบันทึกไว้ใน <code>references/standards.md</code> หรือใน ATT&amp;CK Navigator layer แทนที่จะอยู่ใน <code>frontmatter</code> ทั้งสองทางใช้ได้ ฟิลด์ <code>d3fend_techniques</code> รับได้ทั้งชื่อแบบเป็นมิตร ("Executable Denylisting") และ ID ที่มี <code>D3-</code> นำหน้า ("D3-MA") เลือกอย่างใดอย่างหนึ่งและสม่ำเสมอภายใน skill เดียว</p>
+
+  <div class="callout lab">
+    <h4>Lab — ลองทำเลย: ร่าง skill ของคุณเอง</h4>
+    <ol>
+      <li>เลือกงาน security ที่คุณเคยทำจริง (หรือเคยดูเพื่อนทำ) อย่าคิดขึ้นเอง</li>
+      <li>เลือก domain/subdomain เขียน <code>name</code> และ <code>description</code> อ่านออกเสียงดู — <code>description</code> เข้าใจได้ไหมสำหรับคนที่ไม่เคยเจองานคุณมาก่อน?</li>
+      <li>list 5 เงื่อนไข trigger สำหรับ "When to Use" ถ้าลิสต์ไม่ครบ 5 — skill ของคุณแคบเกินไป generalise หรือเลือกงานใหม่</li>
+      <li>เขียน Workflow เป็นขั้นมีหมายเลขด้วย shell command จริง ทดสอบ command ด้วย</li>
+      <li>เพิ่ม section Verification ถ้าอธิบายไม่ได้ว่า "done" หน้าตาอย่างไร — skill ของคุณยังไม่ใช่ skill มันเป็นแค่ความปรารถนา</li>
+      <li>map skill เข้ากับ framework ทั้ง 5 ตามที่ <em>เกี่ยวข้องจริง</em> ที่เหลือว่าง เปิด <a href="https://attack.mitre.org/">attack.mitre.org</a> และ <a href="https://www.nist.gov/cyberframework">nist.gov/cyberframework</a> เพื่อค้น ID</li>
+    </ol>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>skill คือ <strong>playbook ของ practitioner ที่แสดงในรูปของ directory</strong>: <code>SKILL.md</code> + <code>references/</code> + <code>scripts/</code> + <code>assets/</code> <code>frontmatter</code> keyword-rich สำหรับการค้นเจอ; body เดินตาม contract When-to-Use / Prerequisites / Workflow / Verification; framework mapping ระบุเฉพาะที่เกี่ยวข้องจริง</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>4 section หลักของ body คืออะไร และแต่ละตัวมีหน้าที่อะไร?</li>
+    <li>ควรระบุฟิลด์ mapping ทั้ง 5 framework ในทุก skill หรือไม่ ทำไม?</li>
+    <li>ATT&amp;CK technique mapping อยู่ที่ไหนได้บ้างนอกจาก <code>frontmatter</code> และทำไมคุณอาจเลือกที่อื่นแทน <code>mitre_attack:</code>?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <a href="wiki/pattern-skill-anatomy.md">pattern:skill-anatomy</a></li>
+    <li>Wiki: <a href="wiki/pattern-installing-skills.md">pattern:installing-skills</a></li>
+    <li>Wiki: <a href="wiki/concept-agentskills-io-standard.md">concept:agentskills-io-standard</a></li>
+    <li>Source: <code>raw/2026-05-09-cybersec-library-overview.md</code> · sample skill ทั้งหมดภายใต้ <code>raw/2026-05-09-cybersec-skill-*.md</code></li>
+    <li>Upstream: <a href="https://agentskills.io">agentskills.io</a> · <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills">existing skills as reference</a></li>
+  </ul>
+</section>
+
+<section id="m10" class="module">
+  <div class="num">โมดูล 10</div>
+  <h2>Capstone — ส่งมอบ 1 skill ที่ map ครบทั้ง 5 framework</h2>
+  <p class="summary">โปรเจกต์สุดท้าย: ผลิต security skill ระดับใช้งานจริง 1 ตัว — <code>SKILL.md</code>, <code>frontmatter</code> ที่ map เข้ากับทั้ง 5 framework (เท่าที่เกี่ยวข้องจริง), helper script, references และการติดตั้งใช้งานได้จริงใน AI agent ที่คุณเลือก</p>
+
+  <p><strong>ทำไมต้องเรียนโมดูลนี้:</strong> คุณได้ทัวร์ framework (โมดูล 2&ndash;6), ได้เห็นการประกอบรวม (โมดูล 7), เดินผ่าน skill จริง (โมดูล 8) และเรียนรู้รูปทรงของการ author (โมดูล 9) Capstone พิสูจน์ว่าคุณส่งมอบได้ หนึ่ง skill end-to-end review ตามมาตรฐาน <code>agentskills.io</code> แบบเดียวกับที่ library upstream review PR</p>
+  <p><strong>สิ่งที่ต้องรู้ก่อน:</strong> โมดูล 1&ndash;9</p>
+
+  <h3>แนวคิดหลัก</h3>
+  <p>Capstone คือ skill หนึ่งตัว — directory ที่คุณ commit ไป repo สาธารณะ (หรือ fork ของ <code>mukul975/Anthropic-Cybersecurity-Skills</code> ถ้าต้องการ upstream) ต้องผลิต <strong>5 deliverable ที่เป็นรูปธรรม</strong>:</p>
+
+  <ol>
+    <li><strong>spec ของ <code>SKILL.md</code></strong> ไฟล์ Markdown ไฟล์เดียวที่มี YAML <code>frontmatter</code> ด้านบน ตามด้วย body 4 section (When to Use, Prerequisites, Workflow, Verification) เพิ่ม Key Concepts / Tools &amp; Systems / Common Scenarios / Output Format ถ้าช่วย ฟิลด์ <code>description</code> keyword-rich เขียนเพื่อการค้นเจอของ agent ไม่ใช่ marketing สำหรับมนุษย์</li>
+
+    <li><strong><code>frontmatter</code> map ครบ 5 framework — ด้วยความซื่อสัตย์</strong> ระบุ <code>mitre_attack</code>, <code>nist_csf</code>, <code>atlas_techniques</code>, <code>d3fend_techniques</code> และ <code>nist_ai_rmf</code> <em>เท่าที่ skill เกี่ยวข้องจริง</em> ส่วนที่ไม่เกี่ยว ไม่ต้องมีฟิลด์ และเพิ่ม comment หนึ่งบรรทัดใน body ของ <code>SKILL.md</code> อธิบายว่าทำไม การปลอม mapping เพื่อให้ครบ 5/5 คือ fail; การกำหนด scope อย่างซื่อสัตย์คือ pass library เองก็ทำแบบนี้ — <code>acquiring-disk-image-with-dd-and-dcfldd</code> ส่งมาพร้อม <code>nist_csf</code> เท่านั้น และนั่นคือสิ่งที่ถูกต้อง</li>
+
+    <li><strong>helper script ≥ 1 ตัวใน <code>scripts/</code></strong> script ที่รันได้จริง — <code>.py</code>, <code>.sh</code> หรือที่เหมาะสม — ซึ่ง automate ขั้นที่ทำซ้ำได้จาก Workflow ของคุณ โค้ดจริง รันบนเครื่องที่ clean ได้ มี comment usage หนึ่งบรรทัด</li>
+
+    <li><strong>เอกสาร reference ≥ 1 ตัวใน <code>references/</code></strong> อย่างน้อยมี <code>references/standards.md</code> ที่ขยาย framework mapping — โดยเฉพาะ ATT&amp;CK technique ID อย่างละเอียด เพราะมักอยู่ที่นี่มากกว่าใน <code>frontmatter</code> เพิ่ม <code>references/workflows.md</code> สำหรับ context ลึกขึ้นถ้า body Workflow ต้องการ</li>
+
+    <li><strong>skill ติดตั้งและรันได้ใน AI agent ที่คุณเลือก</strong> clone หรือ symlink directory skill ของคุณเข้ากับตำแหน่งที่ถูกต้องสำหรับ Claude Code / Copilot / Cursor / Gemini CLI / Cline / agent ใดก็ตามที่รองรับ MCP พิสูจน์: ถาม agent ในคำถามที่ควร trigger skill ของคุณ และยืนยันว่ามันโหลด <code>SKILL.md</code> และทำตาม Workflow</li>
+  </ol>
+
+  <h4>หัวข้อ Capstone ที่แนะนำ</h4>
+  <p>เล็งงาน <em>จริง</em> — สิ่งที่คุณเคยทำ หรือทีมเคยทำ ช่องว่างของ library คือเป้าหมายดี:</p>
+  <ul>
+    <li><strong>ตัวเติมช่องว่าง CSF:</strong> <code>GV.OC</code> (Organisational Context), <code>GV.PO</code> (Policy), <code>PR.AT</code> (Awareness/Training นอกเหนือจาก phishing), <code>RC.RP</code>/<code>RC.CO</code> (recovery และ recovery-communication) ฟังก์ชัน Recover ตื้นที่สุดที่ ~29 skill</li>
+    <li><strong>ATLAS / agentic-AI:</strong> skill ฝั่ง defender สำหรับการตรวจจับ prompt injection, การยืนยัน provenance ของ RAG content, การ audit MCP-server-supply-chain หรือการตรวจจับ AI-agent context-poisoning (<code>AML.T0080</code>)</li>
+    <li><strong>D3FEND-first:</strong> library มีแค่ 11 skill ที่ติดแท็ก D3FEND skill ที่เน้น defensive-countermeasure — Harden / Detect / Isolate / Deceive / Evict / Restore — จะอยู่ในตำแหน่งที่เติมช่องว่างได้ดีเป็นพิเศษ</li>
+    <li><strong>คู่ threat-informed:</strong> เลือก ATT&amp;CK technique หนึ่งตัวจาก top-10 (PowerShell, Process Injection, Kerberoasting ฯลฯ) แล้วเขียน skill ฝั่ง defender ที่จับคู่ อ้างอิง offensive technique ใน body ระบุ defensive countermeasure ของ D3FEND ใน <code>frontmatter</code></li>
+  </ul>
+
+  <h4>Done-when checklist</h4>
+  <pre><code>[ ] Directory: skills/&lt;your-skill-name&gt;/
+[ ] SKILL.md present, four body sections filled
+[ ] Frontmatter: name, description, domain, subdomain, tags,
+    version, author, license: Apache-2.0
+[ ] Framework mappings declared where applicable (1-5 of 5)
+[ ] Skipped frameworks documented in the body with rationale
+[ ] scripts/ contains ≥1 working helper script
+[ ] references/ contains ≥1 reference doc (standards.md minimum)
+[ ] Skill loads in your AI agent of choice
+[ ] Agent successfully invokes the Workflow on a test prompt
+[ ] (Optional) PR submitted upstream to mukul975/Anthropic-Cybersecurity-Skills</code></pre>
+
+  <div class="callout lab">
+    <h4>Lab — ลองทำเลย: ส่ง capstone</h4>
+    <p>กัน 2&ndash;3 session การแบ่งที่แนะนำ:</p>
+    <ol>
+      <li><strong>Session 1 (1&ndash;2 ชม.):</strong> เลือกงาน ร่าง <code>frontmatter</code> และ section "When to Use" + "Prerequisites" ตัดสินว่าฟิลด์ framework ใดในห้าที่ใช้และฟิลด์ใดที่จะไม่ระบุอย่างซื่อสัตย์</li>
+      <li><strong>Session 2 (2&ndash;3 ชม.):</strong> เขียน Workflow ด้วยคำสั่งจริง สร้าง helper script ใน <code>scripts/</code> เขียน <code>references/standards.md</code> เขียน section Verification</li>
+      <li><strong>Session 3 (1&ndash;2 ชม.):</strong> ติดตั้ง skill ใน agent รัน prompt ทดสอบ ปรับ <code>description</code> และ <code>tags</code> จนกว่า agent จะหยิบ skill ได้อย่างน่าเชื่อถือตั้งแต่ครั้งแรก (Optional) เปิด PR upstream</li>
+    </ol>
+    <p>เมื่อส่ง ใช้ done-when checklist ข้างบนเป็นการ review ครั้งสุดท้าย ถ้ามีข้อใดยังไม่ติ๊ก คุณยังไม่เสร็จ</p>
+  </div>
+
+  <div class="callout takeaway">
+    <h4>สิ่งที่ต้องจำ</h4>
+    <p>ตอนนี้คุณมี skill อยู่ใน production: <strong>หนึ่ง playbook ระบุ framework ที่เหมาะสม รันได้ด้วย agent ใดก็ได้ที่รองรับ <code>agentskills.io</code></strong> นั่นคือ artifact แบบเดียวกับที่ library 754 skill ทำมาจาก คุณข้ามจาก reader ไปสู่ author แล้ว — และ library รับ contribution</p>
+  </div>
+
+  <h3>เช็คความเข้าใจ</h3>
+  <ol>
+    <li>ทำไม "ไม่ระบุฟิลด์ framework อย่างซื่อสัตย์" ถึง pass แต่ "ระบุครบทั้ง 5 แม้บางตัวไม่เกี่ยว" ถึง fail?</li>
+    <li>รายละเอียด ATT&amp;CK technique ใน skill directory ของคุณอยู่ที่ไหนได้บ้าง — <code>frontmatter</code>, body หรือ <code>references/standards.md</code> — และทำไมคุณอาจเลือกแต่ละตำแหน่ง?</li>
+    <li>การทดสอบฝั่ง agent ที่พิสูจน์ว่า skill ใช้งานได้จริง นอกเหนือจากการ pass local validation คืออะไร?</li>
+  </ol>
+
+  <h3>อ่านต่อ</h3>
+  <ul>
+    <li>Wiki: <em>(สังเคราะห์จาก wiki page ทั้ง 15)</em> — เริ่มที่ <a href="wiki-index.md">wiki-index</a></li>
+    <li>Source: ทั้งหมดใน <code>raw/</code> โดยเฉพาะ capture ของ sample <code>SKILL.md</code> ทั้ง 7 ตัว</li>
+    <li>Upstream: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> (ระเบียบ PR) · <a href="https://agentskills.io">agentskills.io</a> (อ้างอิงมาตรฐาน)</li>
+    </ul>
+
+  <div class="footer-nav">
+    <a href="#m1">↑ กลับด้านบน</a>
+    <a href="index.html">กลับหน้าหลัก →</a>
   </div>
 </section>
 
